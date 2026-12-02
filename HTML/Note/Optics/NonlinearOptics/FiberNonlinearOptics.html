@@ -128,9 +128,274 @@
 
             <p>多模光纤中，光纤色散主要来自不同模式的传输速度不同所引起的<a href="../WaveGuide/ThinFilmWaveGuide.html" class="goto">模式色散</a>，与模式色散相比，其他因素引起的色散可以忽略不计.</p>
             <p>单模光纤中，由于只传输基模，避免了模式色散的影响，因此具有远比多模光纤优良的色散特性，适用于大容量、长距离的光信号传输.</p>
-            <p>单模光纤中的色散主要由光信号中不同频率成分的传输速度不同引起，包括材料色散与波导效应两种贡献，</p>
+            <p>单模光纤中的色散主要由光信号中不同频率成分的传输速度不同引起，包括材料色散与波导效应两种贡献，因此色散对单模光纤传输系统的影响随光信号光谱宽度的增加而增大，这就似乎在大容量、大距离单模光纤通信系统中必须使用窄线宽单纵模半导体激光器的主要原因之一.</p>
+
+            <p>这里，仅讨论材料色散与波导效应色散.</p>
+
+            <h3>材料色散</h3>
+            <p>光脉冲在光纤中以<a href="../PhysicalOptics/MathmaticalForm.html" class="goto">群速度</a>\(v_g = \partial\omega/\partial k\)传播，群速度随频率改变，光脉冲中不同频率的分量将以不同速度传播，导致脉冲弥散，称为<b>群速色散</b>.</p>
+            <p>群速色色你主要起因于光纤材料的本征特性与光纤波导的结构特性，分别称为材料色散与波导色散.</p>
+
+            <p>介质折射率与光波频率或波长的函数关系可以通过介质中电子运动的简谐振子模型得到，其关系式为：</p>
+            <div class="Card-Formula">
+                <b>Sellmaier公式（Sellmaier定律）</b>
+                $$n^2 = 1 + \sum_{i=1}^N\frac{\lambda^2B_i}{\lambda^2 - \lambda_i^2} = 1 + \sum_{i=1}^N\frac{\omega_i^2B_i}{\omega_i^2 - \omega^2}$$
+                <ul>
+                    <li>\(B_i,~\lambda_i\)：介质的Sellmaier常数，与介质组成有关的常数</li>
+                </ul>
+            </div>
+
+            <p>通常在所感兴趣的一定波长范围内，只需考虑\(N=2\)或\(N=3\)的Sellmaier公式即可获得足够的精度.</p>
+
+            <p>在折射率为\(n(\omega)\)的大块介质中，光波的传输常数为\(\beta = 2\pi n/\lambda = \omega n/c\).</p>
+            <p>由此可得光波在介质中传播的群时延为：</p>
+            $$\tau = \frac{\mathrm{d}\beta}{\mathrm{d}\omega} = \frac{1}{c}\left(n + \omega\frac{\mathrm{d}n}{\mathrm{d}\omega}\right) = \frac{n_g}{c} = \frac{1}{v_g}$$
+            <ul>
+                <li>\(n_g = n + \omega\frac{\mathrm{d}n}{\mathrm{d}\omega}\)：频率为\(\omega\)的光波在介质中的群折射率</li>
+                <li>\(v_g = \frac{c}{n_g}\)：频率为\(\omega\)的光波在介质中的群速度</li>
+            </ul>
+
+            <div class="Card-Question">
+                <p>什么叫群时延？</p>
+            </div>
+
+            <h3>波导效应引起的色散</h3>
+            <p>光在光波导中的传输特性与体材料不同.</p>
+            <p>在阶跃折射率光纤中，传到模式的一部分电磁场在纤芯中传输，而另一部分在包层中传输，各模式的光纤纤芯中传输功率所占比率用光纤的功率限制因子\(\Gamma\)表示，其描述了光纤对该模式的约束作用的强弱.</p>
+
         </div>
 
+
+        <div class="Card-Analysis">
+            <h2>光纤传输的基本方程</h2>
+            <p>要理解光纤中的非线性光学现象，首先要掌握非线性色散介质中的电磁波传输理论.</p>
+            <p>根据光的电磁理论，光纤中光脉冲的传输特性应遵守<a href="../Electromagnetism/Maxwell.html" class="goto">Maxwell方程组</a>及<a href="../Electromagnetism/ConstitutiveRelation.html" class="goto">物质方程组</a>，由此出发可以导出描述光纤中光传输的波动方程.</p>
+            <p>我们感兴趣的是\(0.5\sim 2\mu\text{m}\)波长范围的光纤非线性效应.</p>
+            <p>若只考虑三阶非线性效应，则感应电极化强度由两部分组成：</p>
+            $$\boldsymbol{P}(\boldsymbol{r}, t) = \boldsymbol{P}_L(\boldsymbol{r}, t) + \boldsymbol{P}_{\text{NL}}(\boldsymbol{r}, t)$$
+            <p>式中，线性部分\(\boldsymbol{P}_{\text{L}}\)与非线性部分\(\boldsymbol{P}_{\text{NL}}\)与场强的普适关系为：</p>
+            $$\boldsymbol{P}_{\text{L}}(\boldsymbol{r}, t) = \varepsilon_0\int_{-\infty}^t\boldsymbol{R}^{(1)}(t - \tau)\cdot\boldsymbol{E}(\boldsymbol{r}, \tau)\mathrm{d}\tau$$
+            <div id="formula2">
+                $$\boldsymbol{P}_{\text{NL}}(\boldsymbol{r}, t) =  \varepsilon_0\iiint\boldsymbol{R}^{(3)}(t - \tau_1, t-\tau_2, t-\tau_3)\vdots\boldsymbol{E}(\boldsymbol{r}, \tau_1)\boldsymbol{E}(\boldsymbol{r}, \tau_2)\boldsymbol{E}(\boldsymbol{r}, \tau_3)\mathrm{d}\tau_1\mathrm{d}\tau_2\mathrm{d}\tau_3$$
+            </div>
+            <p>这些关系在电偶极矩近似下有效，且这类介质响应是局域的.</p>
+
+
+
+
+            <p>波动方程为：</p>
+            $$\nabla^2\boldsymbol{E} - \frac{1}{c^2}\frac{\partial^2\boldsymbol{E}}{\partial t^2} = \mu_0\frac{\partial^2\boldsymbol{P}_L}{\partial t^2} + \mu_0\frac{\partial^2\boldsymbol{P}_{\text{NL}}}{\partial t^2}$$
+            <p>[设]光场为准单色的，即对于中心频率为\(\omega_0\)的频谱\(\Delta\omega\)，有\(\Delta\omega/\omega_0\ll 1\)，且\(\boldsymbol{P}_{\text{NL}}\)视为\(\boldsymbol{P}_{\text{L}}\)的微扰，光场沿光纤长度方向的偏振态不变，则在慢变包络近似下，光电场可表示为：</p>
+            $$\boldsymbol{E}(\boldsymbol{r}, t) = \frac{1}{2}\boldsymbol{a}_x\left[\overline{E}(\boldsymbol{r}, t)e^{-i\omega_0t} + \text{c.c.}\right]$$
+            <ul>
+                <li>\(\boldsymbol{a}_x\)：\(x\)方向振动光的单位矢量</li>
+                <li>\(\overline{E}(\boldsymbol{r}, t)\)：时间的慢变化函数（相对于光周期）</li>
+            </ul>
+
+            <p>类似地，极化强度的表示式为：</p>
+            $$\boldsymbol{P}_{\text{L}}(\boldsymbol{r}, t) = \frac{1}{2}\boldsymbol{a}_x\left[\overline{P}_{\text{L}}(\boldsymbol{r}, t)e^{-i\omega_0t} + \text{c.c.}\right]$$
+            $$\boldsymbol{P}_{\text{NL}}(\boldsymbol{r}, t) = \frac{1}{2}\boldsymbol{a}_x\left[\overline{P}_{\text{NL}}(\boldsymbol{r}, t)e^{-i\omega_0t} + \text{c.c.}\right]$$
+
+            
+
+            <div class="Card-Formula" id="formula1">
+                <b>光纤中的非线性传输方程</b>
+
+                $$\frac{\partial\overline{A}}{\partial z} + \beta_1\frac{\partial\overline{A}}{\partial t} + \frac{i}{2}\beta_2\frac{\partial^2\overline{A}}{\partial t^2} + \frac{\alpha}{2}\overline{A} = i\gamma\left\lvert\overline{A}\right\rvert^2\overline{A}$$
+                <ul>
+                    <li>\(\gamma\equiv\frac{n_2\omega_0}{cA_{\text{eff}}}\)：非线性系数</li>
+                    <li>\(A_{\text{eff}}\equiv \frac{\left[\iint_{-\infty}^{+\infty}\left\lvert F(x,y)\right\rvert^2\mathrm{d}x\mathrm{d}y\right]^2}{\iint_{-\infty}^{+\infty}\left\lvert F(x,y)\right\rvert^4\mathrm{d}x\mathrm{d}y}\)：有效纤芯截面</li>
+                </ul>
+            </div>
+
+            <p>上式描述了光脉冲在<b>单模光纤</b>中的传输，其中\(\alpha\)反映了光纤损耗、\(\beta_1,~\beta_2\)反映了色散、\(\gamma\)反映了光纤非线性特性.</p>
+
+            <p>尽管上式很好地解释了许多非线性效应，但仍有许多影响光纤传输的因素未考虑在内，如后续要讨论的SRS、SBS那样的受激非弹性散射，以及脉宽小于\(100\text{fs}\)的激光脉冲的传输情况.</p>
+            <div class="Card-AI">
+                <p>1、上述公式的推导过程</p>
+                <p>2、怎么看出没考虑这些的?</p>
+            </div>
+
+            <p>这些因素均与非线性响应有关，必须采用<a href="#formula2" class="goto">非线性极化强度的一般形式</a>.</p>
+            <p>这样，在传输方程中就增加了三项附加项，因此普遍适用的传输方程为：</p>
+            $$\frac{\partial }{}$$
+        </div>
+<!-- 
+        <div class="Card-Analysis">
+            <h2>光信号在色散光纤中的传输</h2>
+
+            <h3>光纤的非线性特性</h3>
+            <p>折射率对光强的依赖关系，导致光电场在光纤中传输时相移发生变化，其相移可以表示为：</p>
+            $$\varphi = (n_0 + n_2|\bar{E}|^2)\beta_0L$$
+            <ul>
+                <li>\(\beta_0 = 2\pi/\lambda\)</li>
+                <li>\(L\)：光纤长度</li>
+            </ul>
+
+            <div class="Card-AI">
+                <p>相移：两个相位之差</p>
+                <p>这里是光波在光纤入口\(z = 0\)处与出口\(z = L\)处的相位之差.</p>
+
+                <p>这里公式的推导要考虑传播常数啊，需要给个链接到光波导理论的.</p>
+            </div>
+
+
+            <div class="Card-Definition">
+                <b>自相位调制（SPM）</b>
+                <p>与光场本身相关的非线性相移，可表示为：</p>
+                $$\varphi_{\text{NL}} = n_2\beta_0L|\bar{E}|^2$$
+            </div>
+
+            <div class="Card-AI">
+                <p>“与光场本身相关”，是指相移中与\(E\)有关的项.</p>
+            </div>
+
+            <p>当两个不同波长的光脉冲同时注入光纤传播时，将产生另一种非线性相移.</p>
+            <p>e.g. 波长为\(\lambda_1\)的光电场的非线性相移由两部分构成：</p>
+            $$\varphi_{\text{NL}} = n_2\beta_0L(|\bar{E}|^2 + 2|\bar{E}_2|^2)$$
+            <p>第一项：由波长\(\lambda_1\)的光电场的自相位调制产生；</p>
+            <p>第二项：由波长\(\lambda_2\)的光电场产生，称为<b>交叉相位调制（XPM）</b>.</p>
+
+            <p><b>同光强时，后者为前者的两倍</b>.</p>
+
+            <hr>
+            <p>光纤中还有两种非线性效应（SRS、SBS），均属于受激非弹性散射，与石英光纤的振动激发态有关，对光信号的传输也将产生重要影响.</p>
+            <div class="Card-AI">
+                <p>石英光纤的振动激发态：光纤中原子因吸收能量，使其集体振动处于更高能量的状态；二氧化硅中的硅原子和氧原子可以发生集体振动</p>
+                <p>所有由原子构成的光纤材料都具有振动激发态，但具体的振动模式取决于材料.</p>
+            </div>
+
+            <p>这些重要的非线性特性，将在以后详细讨论.</p>
+
+            <h3>光信号在色散非线性介质中的传输方程</h3>
+
+            <p>下面，分三种情况分析光波在色散介质中的传输方程：</p>
+            <ul>
+                <li>没有色散的非线性介质</li>
+                <li>没有非线性的色散介质</li>
+                <li>非线性和色散复合的介质</li>
+            </ul>
+
+            <p>为简化讨论，将光纤模式近似为平面波.</p>
+
+            <div class="Card-Question">
+                <p>光纤模式一般是什么样的？什么情况下可以不用近似？</p>
+            </div>
+
+            <h4>非线性无色散介质</h4>
+            <p>沿\(z\)方向传播的平面波可由下述波方程描述：</p>
+            $$\frac{\partial^2 E}{\partial z^2} = \frac{1}{c^2}\frac{\partial^2(n^2E)}{\partial t^2}$$
+            <ul>
+                <li>\(c\)：真空中的光速</li>
+                <li>\(n = n_0 + n_2|\bar{E}|^2\)：依赖于光强度的折射率</li>
+            </ul>
+
+            <p>[设]光电场\(\bar{E}\)具有慢变化的包络\(\bar{A}(z,t)\)，即：</p>
+            $$\bar{E}(z, t) = \bar{A}(z, t)e^{-i(\omega_0t - \beta_0z)}$$
+            <ul>
+                <li>\(\beta_0 = \frac{n_0\omega_0}{c}\)</li>
+            </ul>
+
+            <p>包络\(\bar{A}(z,t)\)的单位为\(V/m\)，与电场的单位相同.</p>
+
+            <p>此时依据波方程，可得一个复杂的完全的复数方程，采取以下近似使之简化：</p>
+            <ul>
+                <li>\(\bar{A}\)的二阶导数项可忽略，因为它远小于\(\omega_0^2\bar{A}\)与\(\beta_0^2\bar{A}\)项；</li>
+                <li>\(n_2^2\)项也可忽略，因为\(n_2\)很小；</li>
+                <li>仅保留时间二阶导数\(\partial^2(|\bar{A}|^2\bar{A})/\partial t^2\)中的\(-\omega_0^2|\bar{A}|^2\bar{A}\)项，因为所有辅助项与\(n_2\)的乘积均小到可以忽略.</li>
+            </ul>
+
+            <p>简化方程为：</p>
+            <div class="Formula">
+                $$\frac{\partial\bar{A}}{\partial z} + \beta_1\frac{\partial\bar{A}}{\partial t} = i\frac{n_2}{n_0}\beta_0|\bar{A}|^2\bar{A}$$
+                <ul>
+                    <li>\(\beta_1 = \left.\frac{\partial\beta}{\partial\omega}\right\rvert_{\omega=\omega_0} = \frac{n_0}{c}\)</li>
+                </ul>
+                <div class="Derivation">
+                    $$\frac{\partial^2 E}{\partial z^2} = \frac{1}{c^2}\frac{\partial^2(n^2E)}{\partial t^2}$$
+                    $$\frac{\partial^2}{\partial z^2}\left[\bar{A}e^{-i(\omega_0 t - \beta_0z)}\right] = \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\left[\left(n_0 + n_2|\bar{A}|^2\right)^2\bar{A}e^{-i(\omega_0t - \beta_0z)}\right]$$
+                    <p>省略\(n_2^2\)项：</p>
+                    $$\frac{\partial^2}{\partial z^2}\left[\bar{A}e^{-i(\omega_0 t - \beta_0z)}\right] = \frac{n_0^2}{c^2}\frac{\partial^2}{\partial t^2}[\bar{A}e^{-i(\omega_0 t - \beta_0z)}] +  \frac{2n_0n_2}{c^2}\frac{\partial^2}{\partial t^2}[|\bar{A}|^2\bar{A}e^{-i(\omega_0 t - \beta_0z)}]$$
+                    <p>省略\(\frac{\partial^2\bar{A}}{\partial z^2}\)、\(\frac{\partial^2\bar{A}}{\partial t^2}\)，并仅保留\(\frac{\partial^2}{\partial t^2}[|\bar{A}|^2\bar{A}e^{-i(\omega_0 t - \beta_0z)}]\)中的\(-\omega_0^2|\bar{A}|^2\bar{A}\)；</p>
+                    <p>[令]\(\beta_1 = \frac{n_0}{c}\)，则：</p>
+                    $$2i\beta_0\frac{\partial\bar{A}}{\partial z} - \beta_0^2\bar{A} = \beta_1^2\left(-2i\omega_0\frac{\partial\bar{A}}{\partial t} - \omega_0^2\bar{A}\right) - 2\beta_1^2\frac{n_2}{n_0}|\omega_0^2\bar{A}|^2\bar{A}$$
+                    $$\because \omega_0 = \beta_0/\beta_1$$
+                    $$2i\beta_0\frac{\partial\bar{A}}{\partial z} - \beta_0^2\bar{A} =-2i\beta_0\beta_1\frac{\partial\bar{A}}{\partial t} - \beta_0^2\bar{A} - 2\beta_0^2\frac{n_2}{n_0}|\bar{A}|^2\bar{A}$$
+                    $$i\beta_0\frac{\partial\bar{A}}{\partial z} + i\beta_0\beta_1\frac{\partial\bar{A}}{\partial t} = -\beta_0^2\frac{n_2}{n_0}|\bar{A}|^2\bar{A}$$
+                    $$\therefore \frac{\partial\bar{A}}{\partial z} + \beta_1\frac{\partial\bar{A}}{\partial t} = i\frac{n_2}{n_0}\beta_0|\bar{A}|^2\bar{A}$$
+                </div>
+            </div>
+
+            <h4>线性色散介质</h4>
+            <p>角频率为\(\omega\)的平面波可表示为：</p>
+            $$E = \bar{E}_0e^{-i(\omega t - \beta z)}$$
+            <p>根据Fourier光学，光脉冲可视为许多单色平面波的叠加：</p>
+            $$E = \int_{-\infty}^{+\infty}\bar{E}_0(\omega)e^{-i(\omega_0 t - \beta z)}\mathrm{d}\omega$$
+
+            <p>考虑介质的色散特性，\(\beta\)依赖于\(\omega_0\)的关系（除零色散点外）只取到级数展开式的前三项就足够了，即：</p>
+            $$\beta = \beta_0 + \beta_1(\omega - \omega_0) + \frac{1}{2}\beta_2(\omega - \omega_0)^2$$
+
+            <div class="Card-AI">
+                <p>零色散点：光纤中群速度色散为零时所对应的波长或频率.</p>
+            </div>
+
+            <h4>非线性色散介质</h4>
+
+
+
+
+        </div>
+
+
+
+        <div class="Card-Analysis">
+            <h2>光纤中的光克尔效应</h2>
+            <p>线性与非线性光纤系统的主要区别在于：线性光纤传输系统中，光信号的各频谱分量是各自独立传播的，信号畸变主要来自各频谱分量传输速度不同导致的色散；而光纤的非线性效应不仅引起这种信号畸变，更重要的是它将导致新频率的产生与不同频率间的相互耦合.</p>
+            <p>这将对光信号的传输产生两个方面的不良影响：</p>
+            <ul>
+                <li>新频率的产生将损失信号光的功率；</li>
+                <li>不同频率间的相互耦合将导致<b>波分复用（WDM）</b>系统中不同波长通道间的串话.</li>
+            </ul>
+
+            <p>但在另一些场合，光纤中的非线性光学又可起到不可替代的作用，如波长转换、光学相位共轭及光孤子通信系统等.</p>
+
+            <hr>
+
+            <p>石英本身并不是良好的非线性材料，实验测量表明：石英光纤的非线性折射率系数仅为\(2.3\times 10^{-22}\text{m}^2/\text{V}^2\)，远小于体光学中通常使用的非线性介质.</p>
+            <p>但由于光纤具有极低的损耗与很小的光斑尺寸，因此仅需很小的注入功率即可在光纤内获得较高的光功率密度，从而产生非线性光学现象；</p>
+            <p>同时，低损耗使得光场在光纤内可获得相当长的有效非线性作用距离.</p>
+            <p>而在体材料中，为获得较高的光功率密度，需要对光波进行聚焦，但减小聚焦光斑尺寸将同时导致有效作用距离的缩短.</p>
+
+            <div class="Card-AI">
+                <p>非线性效应与1、非线性折射率系数；2、光功率密度；3、有效作用距离 的具体数值关系.</p>
+            </div>
+
+            <p>因此，在光纤中产生非线性光学现象要比在体材料中容易得多，其影响也较为严重.</p>
+
+            <hr>
+            <p>光纤中的最低阶非线性效应起源于三阶电极化强度\(\chi^{(3)}\)，它是引起诸如三次谐波产生、四波混频及非线性折射率等现象的主要原因.</p>
+            <p>光纤中大部分非线性效应起源于非线性折射率，折射率对光强的依赖关系导致了大量有趣的光学现象，如SPM与XPM等.</p>
+
+            <hr>
+            <p>光纤中的光克尔效应，是非线性极化导致光纤中的折射率\(n\)随传输光功率变化的效应.</p>
+            <p>在入射光电场\(E\)的作用下，光纤中产生的极化强度为：</p>
+            $$\overline{P} = \varepsilon_0\sum_{m=0}^{\infty}\chi^{2m+1}|\overline{E}|^{2m}\overline{E}$$
+
+        </div>
+
+        <div class="Card-Analysis">
+            <h2>光纤中的自相位调制与交叉相位调制</h2>
+
+            <h3>光纤中的自相位调制（SPM）</h3>
+
+            <h4>SPM的基本概念与理论</h4>
+            <p>时域内，光场较强时，光纤折射率将随光场幅度变化，这种变化又将通过光纤的传输常数转化为光场传输相位随光场幅度的变化.</p>
+            <p>因此，随着光场在光纤内的传输，对光场的幅度调制将同时自发产生对光场的相位调制.</p>
+            <p>这种现象称为光场的自相位调制（SPM）.</p>
+
+            <p>光的自相位调制是一种非线性效应，如同光束的自聚焦一样，光的自相位调制要求有相当强的光才能观察到.</p>
+            <p>SPM对光纤中脉冲传输的影响可以通过求解<a class="goto">非线性传输方程</a>进行分析.</p>
+        </div> -->
 
 
         <div id="PageEnd"></div>

@@ -1,0 +1,176 @@
+{
+  "version": 2,
+  "people": [
+    {
+      "id": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "name": "Jove_宙斯",
+      "englishName": "",
+      "tags": [],
+      "bio": "希腊神话中的主神，掌管神界。\n推翻其父克洛诺斯的统治后，与兄弟波塞冬（掌管海洋）、哈迪斯（掌管冥界）三分天下。\nthe father of gods and men."
+    },
+    {
+      "id": "e79708b3-d31e-47eb-968e-19de61d737b8",
+      "name": "Themis_忒弥斯",
+      "englishName": "",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "16bcd348-66a2-4cdc-abfb-f1cbc298d5f4",
+      "name": "波塞冬",
+      "englishName": "Neptune",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "4f82b27b-7809-4c57-8b2c-939fd1d7c7d2",
+      "name": "哈迪斯",
+      "englishName": "",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "354ccd7d-4896-4e51-84c1-103dcfddc928",
+      "name": "雅典娜",
+      "englishName": "Minerva",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "ab4e3d83-923c-4bf8-8f3e-b4d3afd280d4",
+      "name": "阿尔克西奥斯",
+      "englishName": "Arceisius",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "ed64814b-7258-439a-abe5-c657d1851cb8",
+      "name": "奥德修斯",
+      "englishName": "Ulysses",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "fd93165b-2adc-4a05-aadc-0adb27f8722c",
+      "name": "赫拉",
+      "englishName": "",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "5de88d7c-6720-4442-ae32-a2d2ab0e3318",
+      "name": "海伦",
+      "englishName": "Helen",
+      "tags": [],
+      "bio": ""
+    },
+    {
+      "id": "0ac733a7-8493-48ae-b288-a1e944866f0c",
+      "name": "赫尔墨斯",
+      "englishName": "Mercury",
+      "tags": [],
+      "bio": "神的使者"
+    }
+  ],
+  "tags": [],
+  "relations": [
+    {
+      "id": "8c151d59-e75c-487b-a1f5-fd852e78c4e9",
+      "from": "e79708b3-d31e-47eb-968e-19de61d737b8",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "前妻",
+      "bidirectional": false
+    },
+    {
+      "id": "6c51a272-0f28-415d-af4b-c6fd244261d3",
+      "from": "16bcd348-66a2-4cdc-abfb-f1cbc298d5f4",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "兄弟",
+      "bidirectional": false
+    },
+    {
+      "id": "afea3995-9ad4-4e43-a6d7-cc5a489d87af",
+      "from": "4f82b27b-7809-4c57-8b2c-939fd1d7c7d2",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "兄弟",
+      "bidirectional": false
+    },
+    {
+      "id": "a85097b4-bc0b-47fc-9cd0-6c00551d6e76",
+      "from": "4f82b27b-7809-4c57-8b2c-939fd1d7c7d2",
+      "to": "16bcd348-66a2-4cdc-abfb-f1cbc298d5f4",
+      "label": "兄弟",
+      "bidirectional": false
+    },
+    {
+      "id": "28551e9f-8676-4eca-b8da-2afcf0fd7e8a",
+      "from": "354ccd7d-4896-4e51-84c1-103dcfddc928",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "父女",
+      "bidirectional": false
+    },
+    {
+      "id": "93bb6b02-285a-4f40-ae32-bb261818bf3a",
+      "from": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "to": "ab4e3d83-923c-4bf8-8f3e-b4d3afd280d4",
+      "label": "父亲",
+      "bidirectional": false
+    },
+    {
+      "id": "f86c241d-b69d-4424-a387-47c302e1055f",
+      "from": "ab4e3d83-923c-4bf8-8f3e-b4d3afd280d4",
+      "to": "ed64814b-7258-439a-abe5-c657d1851cb8",
+      "label": "祖父",
+      "bidirectional": false
+    },
+    {
+      "id": "02e56772-8be9-47dc-a042-1881b39f8951",
+      "from": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "to": "e79708b3-d31e-47eb-968e-19de61d737b8",
+      "label": "前夫",
+      "bidirectional": false
+    },
+    {
+      "id": "50784cec-6a20-4066-8dae-0cb7b287406d",
+      "from": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "to": "fd93165b-2adc-4a05-aadc-0adb27f8722c",
+      "label": "丈夫",
+      "bidirectional": false
+    },
+    {
+      "id": "00f32ff1-d07d-47df-ab80-a6a1d9693064",
+      "from": "fd93165b-2adc-4a05-aadc-0adb27f8722c",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "妻子",
+      "bidirectional": false
+    },
+    {
+      "id": "9e3f9c67-1307-4fd5-847d-3f0d3ca78b10",
+      "from": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "to": "5de88d7c-6720-4442-ae32-a2d2ab0e3318",
+      "label": "父亲",
+      "bidirectional": false
+    },
+    {
+      "id": "f206c8ad-e6dc-4a0d-82b9-6faceaca3eb0",
+      "from": "5de88d7c-6720-4442-ae32-a2d2ab0e3318",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "女儿",
+      "bidirectional": false
+    },
+    {
+      "id": "7e46318e-2395-4093-add5-147686318f73",
+      "from": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "to": "0ac733a7-8493-48ae-b288-a1e944866f0c",
+      "label": "父亲",
+      "bidirectional": false
+    },
+    {
+      "id": "43d686f8-a63e-4d0d-b9b1-09023efd04f5",
+      "from": "0ac733a7-8493-48ae-b288-a1e944866f0c",
+      "to": "7af75faf-6fd8-43d8-a100-d70d19f0ab01",
+      "label": "儿子",
+      "bidirectional": false
+    }
+  ]
+}

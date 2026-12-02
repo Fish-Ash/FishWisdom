@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang = "zh-cn">
+
+    <head>
+        <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes, width=device-width" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Fourier光学</title>
+
+        <!-- 基本CSS库（基础、菜单） -->
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/style.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/MenuButton.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/Code.css">
+
+        <!-- Latex -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML" async></script>
+
+        <!-- 代码高亮 -->
+        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/styles/base16/atelier-lakeside-light.css">
+        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    </head>
+
+
+    <body>
+        <div class="header" id="PageHead">不惑</div>
+        <ul class="navibar">
+            <li><a href="../../../Home.html">主页</a></li>
+            <li><a href="../../../Navigation.html">导航</a></li>
+        </ul>
+
+        <div>
+            <button class="menu-button"><img src="../../../../SVG/menu.svg" width="50" height="50"></button>
+            <a href="#PageHead"><button class="sub-button up-button"><img src="../../../../SVG/up.svg" width="30"></button></a>
+            <a href="#PageEnd"><button class="sub-button down-button"><img src="../../../../SVG/down.svg" width="30"></button></a>
+        </div>
+
+        <h1>基元全息图</h1>
+        <div class="Card-Analysis">
+            <p>本节对全息图所记录的<a href="../PhysicalOptics/Interference.html" class="goto">干涉</a>条纹进行分析.</p>
+            <p>在拍摄全息图时，所用的参考光波总可以人为简化为平面波或球面波.</p>
+            <p>它不外乎是平面波与平面波、平面波与球面波、球面波与球面波三种干涉中的一种.</p>
+
+            <div class="Card-AI">
+                <p>干涉发生在物光波与参考光波之间，物光波不一定只是球面波或平面波，这里只是只针对这两种情况进行分析.</p>
+            </div>
+
+            <div class="Card-Definition">
+                <b>基元全息图</b>
+                <p>由单一物点发出的光波与参考光波干涉所构成的全息图.</p>
+            </div>
+
+            <div class="Card-AI">
+                <p>理想条件下，单一物点发出的光波是球面波.</p>
+            </div>
+
+            <p>于是，任何一种全息图，均可以看作是许多基元全息图的线性组合.</p>
+            <p>了解基元全息图的结构与作用，对于深入理解整个全息图的记录与再现机理，是十分有益的.</p>
+
+            <p>从空域的观点，可以将物体看作是一些相干点源的集合，物光波前是所有点源发出的球面波与参考光波相干涉，所形成的基元全息图称为<b>基元波带片</b>.</p>
+            <p>从频域的观点，可以将物光波看作是许多不同方向传播的平面波（即角谱）的线性叠加，每一平面波分量与参考平面波干涉而形成的基元全息图是一些平行直条纹，称为<b>基元光栅</b>.</p>
+
+            <div class="Card-AI">
+                <p>基元光栅与基元波带片似乎是不一样的，但是我没懂为什么不一样.</p>
+            </div>
+
+            <p>当然，正是由于前一节中所指出的系统的线性性质，我们才能用叠加原理来进行讨论.</p>
+
+            <hr>
+
+            <p>我们撇开实际光路，只考虑参考光波\(\boldsymbol{R}\)与物光波\(\boldsymbol{R}\)的干涉.</p>
+            <p>在下图(a)中，参考光波与物光波均为平面波，条纹的峰值强度面是平行的等间距面，面间距\(d\)与光束夹角有关.</p>
+
+            <div class="Prove">
+                $$I = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\theta\cos\varphi$$
+                $$(\boldsymbol{k}_1 - \boldsymbol{k}_2)\cdot\boldsymbol{r} = 2m\pi + C$$
+                <p>这是一组相互平行的平面方程.</p>
+                <div class="Card-AI">
+                    <p>平面方程的形式为：\(ax + by + cz = d\)</p>
+                    <p>亦即：\(\boldsymbol{n}\cdot\boldsymbol{r} = d\).</p>
+                    <p>\(\boldsymbol{n} = (a,b,c)\)为平面法向量.</p>
+                    <p>两平行平面的间距为：</p>
+                    $$D = \frac{d_1 - d_2}{|\boldsymbol{n}|}$$
+                </div>
+
+                $$d = \frac{2\pi}{|\boldsymbol{k}_1 - \boldsymbol{k}_2|}$$
+            </div>
+
+            <p>图(b)为参考光波为平面光波、物光波为发散球面波的情形，峰值强度面是一簇旋转抛物面.</p>
+            <p>图(c)为参考光波与吴光波均为发散球面波的情形，峰值强度面是旋转双曲面，转轴为两个点光源的连线.</p>
+            <p>图(d)为一个发散的球面波与一个会聚的球面波相干涉，峰值强度面是一簇旋转椭圆面，两个点源的位置是旋转椭圆面的焦点.</p>
+
+            <figure>
+                <img src="Img/ElementaryHologram.png" width="400">
+                <figcaption>基元全息图</figcaption>
+            </figure>
+
+            <p>上图中用实线表示记录物体位置，位置不同基元全息图的结构也不同.</p>
+            <p>图(a)为Fourier变换全息图结构.</p>
+            <p>图(b)\(\sim\)(d)中，在位置1是同轴全息图，条纹是中心疏边缘密的同心圆环；在位置2是离轴全息图；在位置3是透射体积全息图；在位置4是反射体积全息图.</p>
+            <p>参考光波与物光波自两边入射在记录介质上.</p>
+            <p>在图(c)的位置5，是无透镜Fourier变换全息图.</p>
+        </div>
+
+
+        <div id="PageEnd"></div>
+
+        <script src="../../../../JavaScript/MenuButton.js"></script>
+        <script src="../../../../JavaScript/Capacity.js"></script>
+    </body>
+
+</html>

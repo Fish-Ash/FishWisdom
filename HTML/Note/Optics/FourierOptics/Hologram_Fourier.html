@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang = "zh-cn">
+
+    <head>
+        <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes, width=device-width" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Fourier光学</title>
+
+        <!-- 基本CSS库（基础、菜单） -->
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/style.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/MenuButton.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/Code.css">
+
+        <!-- Latex -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML" async></script>
+
+        <!-- 代码高亮 -->
+        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/styles/base16/atelier-lakeside-light.css">
+        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    </head>
+
+
+    <body>
+        <div class="header" id="PageHead">不惑</div>
+        <ul class="navibar">
+            <li><a href="../../../Home.html">主页</a></li>
+            <li><a href="../../../Navigation.html">导航</a></li>
+        </ul>
+
+        <div>
+            <button class="menu-button"><img src="../../../../SVG/menu.svg" width="50" height="50"></button>
+            <a href="#PageHead"><button class="sub-button up-button"><img src="../../../../SVG/up.svg" width="30"></button></a>
+            <a href="#PageEnd"><button class="sub-button down-button"><img src="../../../../SVG/down.svg" width="30"></button></a>
+        </div>
+
+        <h1>Fourier变换全息图</h1>
+
+        <div class="Card-Analysis">
+            <h2>引言</h2>
+
+            <p>物体的信息由物光波所携带，全息记录了物光波，也就是记录下了物光波所包含的信息.</p>
+            <p>物体信号可在空域中表示，也可在频域中表示，也就是说，物体或图像的光信息既表现在它的物体光波中，也蕴含在它的空间频谱中.</p>
+            <p>因此，用全息方法既可以在空域中记录物光波，也可以在频域中记录物频谱.</p>
+
+            <div class="Card-Definition">
+                <b>Fourier变换全息图</b>
+                <p>物体或图像频谱的全息记录.</p>
+            </div>
+
+            <div class="Card-AI">
+                <p>所以这里是利用基元光栅来分析？</p>
+            </div>
+        </div>
+
+        <div class="Card-Analysis">
+            <h2>Fourier变换全息图</h2>
+            <p>Fourier变换全息图不是记录物体光波本身，而是记录物体光波的Fourier频谱，利用<a href="Lens.html" class="goto">透镜的Fourier变换性质</a>，将物体置于透镜的前焦面，在照明光源的共轭像面位置就得到物光波的Fourier频谱；</p>
+            <p>再引入参考光与之干涉，通过干涉条纹的振幅与相位调制，在干涉图样中就记录了物光波的Fourier变换光场的全部信息，包括Fourier变换的振幅与相位.</p>
+            <p>这种干涉图称为<b>Fourier变换全息图</b>.</p>
+
+            <p>实现<a href="../../Math/FourierAnalysis/FourierTransform.html" class="goto">Fourier变换</a>的两种基本方式：</p>
+            <ul>
+                <li>平行光照明</li>
+                <li>点光源照明</li>
+            </ul>
+
+            <h3>以平行光照明方式为例的分析过程</h3>
+            <p>记录光路如下图(a)所示：</p>
+            <figure>
+                <img src="Img/FourierHologram.png" width="500">
+                <figcaption>Fourier变换全息图的记录与再现</figcaption>
+            </figure>
+
+            <b>物光波</b>
+            <p>[设]物光分布为\(g(x_o, y_o)\)，则物光波的频谱公式为：</p>
+            $$\boldsymbol{G}(\xi, \eta) = \iint_{-\infty}^{+\infty}g(x_o, y_o)e^{-i2\pi(\xi x_o + \eta y_o)}\mathrm{d}x_o\mathrm{d}y_o$$
+            <ul>
+                <li>\(\xi = x/\lambda f,~\eta = y/\lambda f\)：空间频率</li>
+                <li>\(f\)：透镜焦距</li>
+                <li>\(x,~y\)：后焦面上的位置坐标</li>
+            </ul>
+
+            <b>参考光波</b>
+            <p>平面参考光是由位于物平面上点\((0,-b)\)处的点源产生的.</p>
+            <p>点源的复振幅可用\(\delta\)函数表示为：</p>
+            $$r(x_o,y_o) = r_o\delta(x_o, y_o + b)$$
+            <p>它在后焦面上形成的场分布为：</p>
+            $$\mathcal{F}\{r(x_o, y_o)\} = r_oe^{i2\pi b\eta}$$
+
+            <b>总光场</b>
+            <p>后焦面上总的光场分布为：</p>
+            $$\boldsymbol{U}(\xi, \eta) = \boldsymbol{G}(\xi, \eta) + r_oe^{i2\pi b\eta}$$
+            <p>记录时的曝光强度为：</p>
+            $$I(\xi, \eta) = |\boldsymbol{G}|^2 + r_o^2 + r_o\boldsymbol{G}e^{-i2\pi b\eta} + r_o\boldsymbol{G}^*e^{i2\pi b\eta}$$
+            <p>线性记录条件下，全息图的复振幅透过率为：</p>
+            $$\begin{align}
+            t &= t_0 + \beta'I\\
+              &= t_0 + \beta'\left(|\boldsymbol{G}|^2 + r_o^2 + r_o\boldsymbol{G}e^{-i2\pi b\eta} + r_o\boldsymbol{G}^*e^{i2\pi b\eta}\right)\\
+              &= t_b + \beta'|\boldsymbol{G}|^2 + \beta'r_o\boldsymbol{G}e^{-i2\pi b\eta} + \beta'r_o\boldsymbol{G}^*e^{i2\pi b\eta}
+            \end{align}$$
+
+            <b>再现</b>
+            <p>[设]用振幅为\(C_o\)的平面光波垂直照射全息图，则透射光波的复振幅为：</p>
+            $$\boldsymbol{U}'(\xi, \eta) = t_bC_o + \beta'C_o|\boldsymbol{G}|^2 + \beta'C_or_o\boldsymbol{G}e^{-i2\pi b\eta} + \beta'C_or_o\boldsymbol{G}^*e^{i2\pi b\eta}$$
+
+            <p>式中，第三项时原始物的空间频谱，第四项是共轭频谱，这两个谱分布分别由两列平面波为载波向不同方向传播.</p>
+            <div class="Card-AI">
+                <p>为什么是空间频谱？</p>
+            </div>
+
+            <p>这样，就以离轴全息的方式再现了物光波的Fourier变换.</p>
+            <div class="Card-AI">
+                <p>怎么看出来是离轴全息的？</p>
+            </div>
+
+            <p>为了得到物体的再现像，必须对全息图的透射光场做一次Fouier逆变换.</p>
+            <p>为此，在全息图后方放置透镜，使全息图位于透镜前焦面上，在透镜后焦面上将得到物体的再现像.</p>
+            <p>再现光路如上图(b)所示.</p>
+            <p>由于透镜只能做正变换，所以这里取反演坐标，并假定再现与记录透镜的焦距相同，于是后焦面上的光场分布为：</p>
+            $$\boldsymbol{U}(x,y) = \mathcal{F}\{\boldsymbol{U}(\xi,\eta)\} = \iint_{-\infty}^{+\infty}\boldsymbol{U}'(\xi,\eta)e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta = \boldsymbol{U}_1 + \boldsymbol{U}_2 + \boldsymbol{U}_3 + \boldsymbol{U}_4$$
+
+            <b>第一项</b>
+            $$\boldsymbol{U}_1 = \iint_{-\infty}^{+\infty}t_bC_oe^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta = t_bC_o\delta(x,y)$$
+
+            <b>第二项</b>
+            $$\begin{align}
+            \boldsymbol{U}_2 =& \iint_{-\infty}^{+\infty}\beta'C_o|\boldsymbol{G}|^2e^{-2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\boldsymbol{G}(\xi, \eta)\boldsymbol{G}^*(\xi, \eta)e^{-2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\left[\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)e^{-i2\pi(\xi x_o + \eta y_o)}\mathrm{d}x_o\mathrm{d}y_o\right.\\
+                              & \times \left.\iint_{-\infty}^{+\infty}\boldsymbol{g}^*(x_o', y_o')e^{i2\pi(\xi x_o' + \eta y_o')}\mathrm{d}x_o'\mathrm{d}y_o'\right]e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\boldsymbol{g}^*(x_o', y_o')\\
+                              & \times \left[\iint_{-\infty}^{+\infty}e^{i2\pi[\xi(x_o' - x_o) + \eta(y_o' - y_o)]}e^{^{-i2\pi(\xi x + \eta y)}}\mathrm{d}\xi\mathrm{d}\eta\right]\mathrm{d}x_o\mathrm{d}y_o\mathrm{d}x_o'\mathrm{d}y_o'\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\boldsymbol{g}^*(x_o', y_o')\delta[x-(x_o' - x_o), y-(y_o' - y_o)]\mathrm{d}x_o\mathrm{d}y_o\mathrm{d}x_o'\mathrm{d}y_o'\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\left[\iint_{-\infty}^{+\infty}\boldsymbol{g}^*(x_o', y_o')\delta[x_o' - (x + x_o), y_o' - (y + y_o)]\mathrm{d}x_o'\mathrm{d}y_o'\right]\mathrm{d}x_o\mathrm{d}y_o\\
+                             =& \beta'C_o\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\boldsymbol{g}^*(x + x_o, y + y_o)\mathrm{d}x_o\mathrm{d}y_o
+            \end{align}$$
+
+            <p>将坐标反演，令\(x_1 = -x,~ y_1 = -y\)，则：</p>
+            $$\begin{align}
+            \boldsymbol{U}_2 &= \beta'C_o\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\boldsymbol{g}^*(x_o - x_1, y_o - y_1)\mathrm{d}x_o\mathrm{d}y_o\\
+                             &= \beta'C_o\boldsymbol{g}(x_1, y_1)\bigstar\boldsymbol{g}(x_1, y_1)
+            \end{align}$$
+
+            <div class="Card-AI">
+                <p>为什么要让坐标反演？</p>
+            </div>
+
+            <p>同理，第三项、第四项在反演坐标中的形式为：</p>
+
+
+            <div class="Formula">
+                $$\begin{align}
+                \boldsymbol{U}_3 &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{G}(\xi, \eta)e^{-i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                &= \beta'C_or_o\boldsymbol{g}(x_1, y_1 - b)
+                \end{align}$$
+                <div class="Derivation">
+                    $$\begin{align}
+                    \boldsymbol{U}_3 &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{G}(\xi, \eta)e^{-i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                                    &= \beta'C_or_o\iint_{-\infty}^{+\infty}\left[\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)e^{-i2\pi(\xi x_o + \eta y_o)}\mathrm{d}x_o\mathrm{d}y_o\right]e^{-i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                                    &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\left[\iint_{-\infty}^{+\infty}e^{i2\pi[-\xi x_o + \eta(- y_o - b)]}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\right]\mathrm{d}x_o\mathrm{d}y_o\\
+                                    &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o, y_o)\delta(x + x_o, y + y_o + b)\mathrm{d}x_o\mathrm{d}y_o\\
+                                    &= \beta'C_or_o\boldsymbol{g}(-x, -y - b)
+                    \end{align}$$
+                    <p>将坐标反演，令\(x_1 = -x,~ y_1 = -y\)，则：</p>
+                    $$\boldsymbol{U}_3 = \beta'C_or_o\boldsymbol{g}(x_1, y_1 - b)$$
+                </div>
+            </div>
+
+            <div class="Formula">
+                $$\begin{align}
+                \boldsymbol{U}_4 &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{G}^*(\xi, \eta)e^{i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                                 &= \beta'C_or_o\boldsymbol{g}^*(-x_1,- y_1 - b)
+                \end{align}$$
+                <div class="Derivation">
+                    $$\begin{align}
+                    \boldsymbol{U}_4 &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{G}^*(\xi, \eta)e^{i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                                     &= \beta'C_or_o\iint_{-\infty}^{+\infty}\left[\iint_{-\infty}^{+\infty}\boldsymbol{g}^*(x_o, y_o)e^{i2\pi(\xi x_o + \eta y_o)}\mathrm{d}x_o\mathrm{d}y_o\right]e^{i2\pi b\eta}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\\
+                                     &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{g}^*(x_o, y_o)\left[\iint_{-\infty}^{+\infty}e^{i2\pi[\xi x_o + \eta(y_o + b)]}e^{-i2\pi(\xi x + \eta y)}\mathrm{d}\xi\mathrm{d}\eta\right]\mathrm{d}x_o\mathrm{d}y_o\\
+                                     &= \beta'C_or_o\iint_{-\infty}^{+\infty}\boldsymbol{g}^*(x_o, y_o)\delta(x - x_o, y - y_o - b)\mathrm{d}x_o\mathrm{d}y_o\\
+                                     &= \beta'C_or_o\boldsymbol{g}^*(x, y - b)
+                    \end{align}$$
+                    <p>将坐标反演，令\(x_1 = -x,~ y_1 = -y\)，则：</p>
+                    $$\boldsymbol{U}_4 = \beta'C_or_o\boldsymbol{g}^*(-x_1, -y_1 - b)$$
+                </div>
+            </div>
+
+
+
+            $$\begin{align}
+            \therefore \boldsymbol{U}(x_1, y_1) =& t_bC_o\delta(x,y) + \beta'C_o\boldsymbol{g}(x_1, y_1)\bigstar\boldsymbol{g}(x_1, y_1)\\
+                                                 & +\beta'C_or_o\boldsymbol{g}(x_1, y_1 - b) + \beta'C_or_o\boldsymbol{g}^*(-x_1,- y_1 - b)
+            \end{align}$$
+
+            <p>式中：第一项是\(\delta\)函数，表示直接透射光经透镜会聚在像面中心上的亮点；</p>
+            <p>第二项是物分布的<a href="../../Math/FourierAnalysis/Correlation.html" class="goto">自相关</a>函数，形成焦点附近的一种晕轮光；</p>
+            <p>第三项是原始像的复振幅，中心位于反射坐标系的\((0,b)\)处；</p>
+            <p>第四项是共轭像的复振幅，中心位于反射坐标系的\((0, -b)\)处.</p>
+            <p>第三项、第四项都是实像.</p>
+
+            <div class="Card-Question">
+                <p>自相关函数与晕轮光有什么关系？怎么判断实像或虚像？</p>
+            </div>
+
+        </div>
+
+
+        <div class="Card-Analysis">
+            <h2>准Fourier变换全息图</h2>
+            
+            <p>在如图所示的光路中，平行光垂直照明物体，透镜紧靠物体放置，参考点源与物体位于同一平面上，在透镜后焦面处放置记录介质.</p>
+            <figure>
+                <img src="Img/FourierHologram_quasi.jpeg" width="300">
+                <figcaption>准Fourier变换全息图的记录</figcaption>
+            </figure>
+
+            <p>根据透镜的Fourier变换性质，在全息图平面上的物光分布为：</p>
+            $$\begin{align}
+            \boldsymbol{U}(x,y) &= \boldsymbol{C}'e^{ik\frac{x^2 + y^2}{2f}}\iint_{-\infty}^{+\infty}\boldsymbol{g}(x_o,y_o)e^{-i2\pi(\xi x_o + \eta y_o)}\mathrm{d}x_o\mathrm{d}y_o\\
+                                &= \boldsymbol{C}'e^{ik\frac{x^2 + y^2}{2f}}\boldsymbol{G}(\xi, \eta)
+            \end{align}$$
+
+
+
+        </div>
+
+        <div class="Card-Analysis">
+            <h2>无透镜Fourier变换全息图</h2>
+
+            <p>下面我们讨论另一种记录光路，如图所示：</p>
+            <figure>
+                <img src="Img/FourierHologram_withoutLens.png" width="300">
+                <figcaption>无透镜Fourier变换全息图的记录</figcaption>
+            </figure>
+
+            <p>参考光束是从和物体共面的一个点发出的一个球面波.</p>
+            <p>用这种特殊光路所记录的全息图称为<b>无透镜Fourier变换全息图</b>，其原理将在下述阐明.</p>
+
+            <hr>
+
+            <p>为研究这类全息图的性质，仍要用到成像过程的线性特性，但这次是考虑成像系统对单个物点的响应（即只考虑基元全息图），而不是对一个平面物光束的响应.</p>
+            <p>用\((x_r, y_r)\)与\(x_o, y_o\)各自代表参考光束与物光束点源的位置，它们在乳胶上对应复振幅分布可写为：</p>
+            $$\boldsymbol{R}(x,y) = \boldsymbol{R}e^{i\frac{\pi}{\lambda z_o}(x^2 + y^2 - 2xx_r - 2yy_r)}$$
+            <div class="Formula">
+                $$\boldsymbol{O}(x,y) = \boldsymbol{O}e^{i\frac{\pi}{\lambda z_o}(x^2 + y^2 - 2xx_o - 2yy_o)}$$
+                <div class="Derivation">
+                    $$\begin{align}
+                    \varphi &= \frac{2\pi}{\lambda}\cdot\left[(x - x_o)^2 + (y - y_o)^2 + z_o^2\right]\\
+                            &= \frac{2\pi}{\lambda}z_o\left[1 + \frac{(x-x_o)^2 + (y-y_o)^2}{z_o^2}\right]^{1/2}\\
+                            &= \frac{2\pi}{\lambda}z_o\left[1 + \frac{(x-x_o)^2 + (y-y_o)^2}{2z_o^2}\right]\\
+                            &= \frac{2\pi}{\lambda}\left(z_o + \frac{x_o^2 + y_o^2}{z_o} + \frac{x^2 + y^2 - 2xx_o - 2yy_o}{z_o}\right)
+                    \end{align}$$
+        
+                    <p>将常数相位因子\(e^{i\frac{2\pi}{\lambda}\left(z_o + \frac{x_o^2 + y_o^2}{2z_o}\right)}\)合并入复振幅系数，则：</p>
+                    $$\boldsymbol{O}(x,y) = \boldsymbol{O}e^{i\frac{\pi}{\lambda z_o}(x^2 + y^2 - 2xx_o - 2yy_o)}$$
+                </div>
+            </div>
+
+            <p>因此，曝光时的入射光强为：</p>
+            $$\begin{align}
+            I(x, y) &= R^2 + |\boldsymbol{O}|^2 + \boldsymbol{R}\boldsymbol{O}^*e^{i\frac{\pi}{\lambda z_o}[2x(x_o-x_r) + 2y(y_o - y_r)]} + \boldsymbol{R}^*\boldsymbol{O}e^{-i\frac{\pi}{\lambda z_o}[2x(x_o-x_r) + 2y(y_o - y_r)]}\\
+                    &= R^2 + |\boldsymbol{O}|^2 + 2R|\boldsymbol{O}|\cos\left[2\pi\left(\frac{x_o - x_r}{\lambda z_o}x + \frac{y_o - y_r}{\lambda z_o}y\right)\right]
+            \end{align}$$
+
+            <p>现在，无透镜Fourier变换全息图这个名称的由来就清楚了.</p>
+            <p>由坐标为\(x_o, y_o\)的物点发出的光波与参考光波相干涉，形成一个正弦型条纹图样，其空间频率为：</p>
+            $$\xi = \frac{x_o - x_r}{\lambda z_o},\quad \eta = \frac{y_o - y_r}{\lambda z_o}$$
+
+            <div class="Card-Question">
+                <p>为什么空间频率是这个？</p>
+            </div>
+
+            <p>因此，对于这种特殊记录光路，物点坐标与全息图上的空间频率之间具有一一对应关系.</p>
+            <p>这样一种变换关系正是Fourier变换运算的特征，但没有用透镜就完成了，因此称为无透镜Fourier变换全息图.</p>
+
+            <p>由空间频率关系式可见，物点离参考点越远，空间频率越高.</p>
+            <p>粗略地说，若\(\xi_\max\)表示乳胶能分辨的最高空间频率，那么只有坐标满足下述条件的那些物点的像，才能在再现中出现：</p>
+            $$\sqrt{(x_o - x_r)^2 + (y_o - y_r)^2}\leq \lambda z\xi_\max$$
+        </div>
+
+
+        <div id="PageEnd"></div>
+
+        <script src="../../../../JavaScript/MenuButton.js"></script>
+        <script src="../../../../JavaScript/Capacity.js"></script>
+    </body>
+
+</html>

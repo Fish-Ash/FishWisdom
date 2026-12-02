@@ -220,13 +220,16 @@
             </div>
 
             <p>此外，我们还必须假定全息干板具有足够高的分辨率，以便能记录全部入射的空间结构.</p>
-            <p>这样，全息图的振幅透过率就可记为：</p>
-            $$t(x,y) = t_0 + \beta E = t_0 + \beta[\tau I(x,y)] = t_0\beta'I(x,y)$$
-            <ul>
-                <li>\(t_0,~\beta\)：常数</li>
-                <li>\(\beta\)：\(t-E\)曲线直线部分的斜率</li>
-                <li>\(\beta'\)：曝光时间\(\tau\)与\(\beta\)之乘积，对于负片与正片，\(\beta'\)分别为负值与值</li>
-            </ul>
+            <p>这些条件下，有：</p>
+            <div class="Card-Formula" id="t">
+                <b>全息图的振幅透过率</b>
+                $$t(x,y) = t_0 + \beta E = t_0 + \beta[\tau I(x,y)] = t_0 + \beta'I(x,y)$$
+                <ul>
+                    <li>\(t_0,~\beta\)：常数</li>
+                    <li>\(\beta\)：\(t-E\)曲线直线部分的斜率</li>
+                    <li>\(\beta'\)：曝光时间\(\tau\)与\(\beta\)之乘积，对于负片与正片，\(\beta'\)分别为负值与值</li>
+                </ul>
+            </div>
             <p>[设]参考光的强度在整个记录表面是均匀的，则：</p>
             $$t(x,y) = t_0 + \beta'(|\boldsymbol{R}|^2 + |\boldsymbol{O}|^2 + \boldsymbol{R}^*\boldsymbol{O} + \boldsymbol{R}\boldsymbol{O}^*) = t_b + \beta'(|\boldsymbol{O}|^2 + \boldsymbol{R}^*\boldsymbol{O} + \boldsymbol{R}\boldsymbol{O}^*)$$
             <ul>
@@ -274,7 +277,7 @@
             <p>\(\boldsymbol{U}_2\)的系数中含有\(O^2\)，是物光波单独存在时在底片上造成的强度分布，其不是均匀的，故\(\boldsymbol{U}_2 = \beta'O^2\boldsymbol{C}\)代表振幅受到调制的照明波前，这实际上是\(\boldsymbol{C}\)波经历\(O^2(x,y)\)分布的一张底片的衍射，使照明波多少有些离散而出现杂光，是一种“噪声”信息.</p>
             <p>这是一个麻烦的问题，但实验上可以想些办法，如适当调整照明度，使\(O^2\)与\(R^2\)相比成为次要因素.</p>
             <p>总之，\(\boldsymbol{U}_1\)与\(\boldsymbol{U}_2\)基本保留了照明光波的特性.</p>
-            <p>这一项称为全息图衍射场的\(0\)级波.</p>
+            <p>这一项称为<b>全息图衍射场的\(0\)级波</b>.</p>
             
 
             <b>第三项\(\boldsymbol{U}_3\)</b>
@@ -372,6 +375,14 @@
                 <li>\(\Delta t\)：围绕平均值的变化，\(|\Delta t|\ll |t_0|\)</li>
             </ul>
 
+            <div class="Card-AI">
+                <p>高度透明不代表完全透明，即\(t(x,y)\neq 1\).</p>
+                <p>其中\(t_0\)是一个很高的平均透过率，比如说\(t_0 = 0.9\)；而\(\Delta t(x,y)\)则是用来表征不同位置的调制不同的结果，但是这个差异很低，可能只有零点零零几这样.</p>
+                <p>被记录的物体就是这个高度透明的物体.</p>
+                
+                <p>这里似乎采用了\(A_0 = 1\)的近似，将光场直接用透射率表示了.</p>
+            </div>
+
             <p>因此透射光场可以看成由两项组成：</p>
             <p>一项是由\(t_0\)表示的、强而均匀的平面波，它相当于波前记录时的参考波；</p>
             <p>另一项是\(\Delta t\)所代表的弱散射波，它相当于记录波前时的物光波.</p>
@@ -412,7 +423,113 @@
             $$\boldsymbol{U}(x,y) = Ae^{-i2\pi\alpha y} + \boldsymbol{O}(x,y)$$
             <p>其中参考波的空间频率\(\alpha = \sin\theta/\lambda\)，底片上的强度分布为：</p>
             $$I(x,y) = A^2 + |\boldsymbol{O}(x,y)|^2 + A\boldsymbol{O}(x,y)e^{i2\pi\alpha y} + A\boldsymbol{O}^*(x,y)e^{-i2\pi\alpha y}$$
+            <p>将\(\boldsymbol{O}\)表示为振幅与相位分布，即：</p>
+            $$\boldsymbol{O}(x,y) = O(x,y)e^{-i\phi(x,y)}$$
+            <p>则强度分布可改写为：</p>
+            $$I(x,y) = A^2 + O^2 + 2AO(x,y)\cos[2\pi\alpha - \phi(x,y)]$$
+            <p>该式表明：物光波波前的振幅信息\(O(x,y)\)与相位信息\(\phi(x,y)\)分别作为高频载波的调幅和调相而被记录下来.</p>
+            <p>在满足线性记录的条件下，所得的全息图振幅透射率应正比于曝光时间的入射光强，即：</p>
+            <a href="#t" class="goto">$$\because t(x,y) = t_0 + \beta'I(x,y)$$</a>
+            <p>[令]\(t_b = t_0 + \beta'A^2\)</p>
+            $$\therefore t(x,y) = t_b + \beta'(O^2 + A\boldsymbol{O}e^{i2\pi\alpha y} + A\boldsymbol{O}^*e^{-i2\pi\alpha y})$$
 
+
+            <h4>波前再现</h4>
+            <p>[设]再现光路如下图所示：</p>
+            <figure>
+                <img src="Img/OffLineHologramReappear.png" width="300">
+                <figcaption>像的再现</figcaption>
+            </figure>
+
+            <p>全息图由一束垂直入射、振幅为\(C\)的均匀平面波照明，透射光场写为下列四个场分量之和：</p>
+            $$\boldsymbol{U}_1 = t_bC$$
+            $$\boldsymbol{U}_2 = \beta'|\boldsymbol{O}(x,y)|^2$$
+            $$\boldsymbol{U}_3 = \beta'CA\boldsymbol{O}(x,y)e^{i2\pi\alpha y}$$
+            $$\boldsymbol{U}_4 = \beta'CA\boldsymbol{O}^*(x,y)e^{-i2\pi\alpha y}$$
+
+            <p>\(\boldsymbol{U}_1\)：经过衰减的照明光波，代表沿底片轴线传播的平面波；</p>
+            <p>\(\boldsymbol{U}_2\)：一个透射光锥，主要能量方向靠近底片轴线，光锥的扩展程度取决于\(\boldsymbol{O}(x,y)\)的带宽.</p>
+            <p>\(\boldsymbol{U}_3\)：正比于原始物波波前\(\boldsymbol{O}\)与一平面波相位因子\(e^{i2\pi\alpha y}\)的乘积，表示原始物波将以向上倾斜的平面波为载波，在距底片\(z_0\)处形成物体的一个虚像；</p>
+            <p>\(\boldsymbol{U}_4\)：表示物波的共轭波前将以向下倾斜的平面波为载波，在底片的另一侧距离底片\(z_0\)处形成物体的一个实像.</p>
+
+            <p>从上图可以看到：再现的物波波前\(\boldsymbol{O}\)与物波共轭波前\(\boldsymbol{O}^*\)，二者具有不同的传播方向，且还和分量波\(\boldsymbol{U}_1\)与\(\boldsymbol{U}_2\)分开.</p>
+        </div>
+
+
+        <div class="Card-Analysis">
+            <h2>基元全息图</h2>
+            <p>本节对全息图所记录的<a href="../PhysicalOptics/Interference.html" class="goto">干涉</a>条纹进行分析.</p>
+            <p>在拍摄全息图时，所用的参考光波总可以人为简化为平面波或球面波.</p>
+            <p>它不外乎是平面波与平面波、平面波与球面波、球面波与球面波三种干涉中的一种.</p>
+
+            <div class="Card-AI">
+                <p>干涉发生在物光波与参考光波之间，物光波不一定只是球面波或平面波，这里只是只针对这两种情况进行分析.</p>
+            </div>
+
+            <div class="Card-Definition">
+                <b>基元全息图</b>
+                <p>由单一物点发出的光波与参考光波干涉所构成的全息图.</p>
+            </div>
+
+            <div class="Card-AI">
+                <p>理想条件下，单一物点发出的光波是球面波.</p>
+            </div>
+
+            <p>于是，任何一种全息图，均可以看作是许多基元全息图的线性组合.</p>
+            <p>了解基元全息图的结构与作用，对于深入理解整个全息图的记录与再现机理，是十分有益的.</p>
+
+            <p>从空域的观点，可以将物体看作是一些相干点源的集合，物光波前是所有点源发出的球面波与参考光波相干涉，所形成的基元全息图称为<b>基元波带片</b>.</p>
+            <p>从频域的观点，可以将物光波看作是许多不同方向传播的平面波（即角谱）的线性叠加，每一平面波分量与参考平面波干涉而形成的基元全息图是一些平行直条纹，称为<b>基元光栅</b>.</p>
+            <p>当然，正是由于前一节中所指出的系统的线性性质，我们才能用叠加原理来进行讨论.</p>
+
+            <hr>
+
+            <p>我们撇开实际光路，只考虑参考光波\(\boldsymbol{R}\)与物光波\(\boldsymbol{R}\)的干涉.</p>
+            <p>在下图(a)中，参考光波与物光波均为平面波，条纹的峰值强度面是平行的等间距面，面间距\(d\)与光束夹角有关.</p>
+
+            <div class="Prove">
+                $$I = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\theta\cos\varphi$$
+                $$(\boldsymbol{k}_1 - \boldsymbol{k}_2)\cdot\boldsymbol{r} = 2m\pi + C$$
+                <p>这是一组相互平行的平面方程.</p>
+                <div class="Card-AI">
+                    <p>平面方程的形式为：\(ax + by + cz = d\)</p>
+                    <p>亦即：\(\boldsymbol{n}\cdot\boldsymbol{r} = d\).</p>
+                    <p>\(\boldsymbol{n} = (a,b,c)\)为平面法向量.</p>
+                    <p>两平行平面的间距为：</p>
+                    $$D = \frac{d_1 - d_2}{|\boldsymbol{n}|}$$
+                </div>
+
+                $$d = \frac{2\pi}{|\boldsymbol{k}_1 - \boldsymbol{k}_2|}$$
+            </div>
+
+            <p>图(b)为参考光波为平面光波、物光波为发散球面波的情形，峰值强度面是一簇旋转抛物面.</p>
+            <p>图(c)为参考光波与吴光波均为发散球面波的情形，峰值强度面是旋转双曲面，转轴为两个点光源的连线.</p>
+            <p>图(d)为一个发散的球面波与一个会聚的球面波相干涉，峰值强度面是一簇旋转椭圆面，两个点源的位置是旋转椭圆面的焦点.</p>
+
+            <figure>
+                <img src="Img/ElementaryHologram.png" width="400">
+                <figcaption>基元全息图</figcaption>
+            </figure>
+
+            <p>上图中用实线表示记录物体位置，位置不同基元全息图的结构也不同.</p>
+            <p>图(a)为Fourier变换全息图结构.</p>
+            <p>图(b)\(\sim\)(d)中，在位置1是同轴全息图，条纹是中心疏边缘密的同心圆环；在位置2是离轴全息图；在位置3是透射体积全息图；在位置4是反射体积全息图.</p>
+            <p>参考光波与物光波自两边入射在记录介质上.</p>
+            <p>在图(c)的位置5，是无透镜Fourier变换全息图.</p>
+        </div>
+
+        <div class="Card-Analysis">
+            <h2>Fresnel全息图</h2>
+            <p>Fresnel全息的特点：记录平面位于物体衍射光场的Fresnel区，物光由物体直接照到底片上.</p>
+
+            <div class="Card-AI">
+                <p>“记录平面”是一个词，它位于Fresnel衍射区.</p>
+            </div>
+
+            <p>由于物体可以看成点源的线性组合，因此讨论点源全息图（即基元全息图）具有普遍意义.</p>
+
+            <h3>点源全息图的记录与再现</h3>
+            <p>两相干单色点光源所产生的干涉图，实质上就是一个点源全息图，即<a class="goto">波带片型基元全息图</a></p>
         </div>
         
 

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang = "zh-cn">
+
+    <head>
+        <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes, width=device-width" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>非线性光学</title>
+
+        <!-- 基本CSS库（基础、菜单） -->
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/style.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/MenuButton.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/Code.css">
+
+        <!-- Latex -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML" async></script>
+
+        <!-- 代码高亮 -->
+        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/styles/base16/atelier-lakeside-light.css">
+        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    </head>
+
+
+    <body>
+        <div class="header" id="PageHead">不惑</div>
+        <ul class="navibar">
+            <li><a href="../../../Home.html">主页</a></li>
+            <li><a href="../../../Navigation.html">导航</a></li>
+        </ul>
+
+        <div>
+            <button class="menu-button"><img src="../../../../SVG/menu.svg" width="50" height="50"></button>
+            <a href="#PageHead"><button class="sub-button up-button"><img src="../../../../SVG/up.svg" width="30"></button></a>
+            <a href="#PageEnd"><button class="sub-button down-button"><img src="../../../../SVG/down.svg" width="30"></button></a>
+        </div>
+        
+        <h1>超短光脉冲非线性光学</h1>
+
+        <div class="Card-Analysis">
+            <h2>引言</h2>
+
+            <div class="Card-Definition">
+                <b>超短光脉冲非线性光学</b>
+                <p>飞秒（\(\text{fs}\)）光脉冲引起的非线性光学现象.</p>
+            </div>
+
+            <div class="Card-Definition">
+                <b>超短脉冲</b>
+                <p>持续时间为\(10^{-12}\text{s}\sim 10^{-15}\text{s}\)的激光脉冲.</p>
+            </div>
+
+            <p>超短脉冲具有极高的峰值功率、很宽的光谱宽度与极短的发射时间等特点.</p>
+            <p>它们在介质中传播时，会产生非常强的非线性光学效应，相应的过程十分复杂，且与介质本身的非线性光学系数、光脉冲的峰值功率、脉冲宽度、激光波长与光谱分布等特性相关.</p>
+
+            <p>本章重点讨论飞秒光脉冲与非线性介质的非共振相互作用效应，及其在飞秒激光产生与放大过程中的影响与作用.</p>
+        </div>
+
+        <div class="Card-Analysis">
+            <h2>超短光脉冲的传播方程</h2>
+            <h3>光脉冲电场的复数表示</h3>
+
+            <p>电磁波可以用电场随时间和空间的变化完全描述，电场可表示为\(\boldsymbol{E}(\boldsymbol{r}, t)\).</p>
+            <p>若忽略电场随空间的变化，则可表示为\(\boldsymbol{E}(t)\).</p>
+            <p>尽管所测量的电场为实数，但采用复数形式表示通常更为方便.</p>
+
+            <p>对电场的完全描述，既可以在时域中进行，也可在频域中进行.</p>
+            <p>相对于时域中的实电场\(E(t)\)，可以通过Fourier变换在频域中定义其复函数谱\(E(\omega)\)，且有：</p>
+            $$E(\omega) = \frac{1}{2\pi}\int_{-\infty}^{+\infty}E(t)e^{i\omega t}\mathrm{d}t = |E(\omega)|e^{i\varphi(\omega)}$$
+            <ul>
+                <li>\(|E(\omega)|\)：光谱幅度</li>
+                <li>\(\varphi(\omega)\)：光谱相位</li>
+            </ul>
+
+            <p>由于\(E(t)\)为实函数，故有：\(E(\omega) = E^*(-\omega)\).</p>
+            <p>给定\(E(\omega)\)时，电场的瞬时变化可通过Fouier逆变换得到：</p>
+            $$E(t) = \int_{-\infty}^{+\infty}E(\omega)e^{-i\omega t}\mathrm{d}\omega$$
+            <p>该式中出现了负频率分量.</p>
+
+            <p>对应用而言，采用这种含有负频率分量的函数是不方便的，通常希望采用复数电场表示.</p>
+            <p>因此，引入电场\(E^+(t)\)与相应的光谱场\(E^+(\omega)\)，分别为：</p>
+            $$E^+(t) = \int_0^{+\infty}E(\omega)e^{-i\omega t}\mathrm{d}\omega$$
+            $$E^+(\omega) = |E(\omega)|e^{i\varphi(\omega)} = \begin{cases}E(\omega),\quad \omega\geq 0\\0,\quad \omega\lt 0\end{cases}$$
+
+
+            <h3>脉冲宽度与光谱宽度</h3>
+            <p>激光脉冲越短，评价光脉冲的时间特性越困难.</p>
+            <p>在飞秒领域，即使光脉冲宽度这种简单的概念都变得模糊，主要的问题是难以确定严格的光脉冲形状.</p>
+            <p>目前对于超短光脉冲宽度的测量技术，能使激光脉冲转接接受的一个脉冲代表性函数是强度自相关，即：</p>
+            <div class="Card-Definition">
+                <b>强度自相关</b>
+                $$A_{\text{int}}(t) = \int_{-\infty}^{+\infty}I(\tau)I(\tau-t)\mathrm{d}\tau$$
+                <div class="Formula">
+                    $$A_{\text{int}}(-t) = A_{\text{int}}(t)$$
+                    <div class="Derivation">
+                        $$\because A_{\text{int}}(t) = \int_{-\infty}^{+\infty}I(\tau)I(\tau-t)\mathrm{d}\tau$$
+                        $$\therefore A_{\text{int}}(-t) = \int_{-\infty}^{+\infty}I(\tau)I(\tau+t)\mathrm{d}\tau$$
+                        <p>[令]\(\tau' = \tau + t\)，则：</p>
+                        $$A_{\text{int}}(-t) = \int_{-\infty}^{+\infty}I(\tau' - t)I(\tau')\mathrm{d}\tau' = A_{\text{int}}(t)$$
+                    </div>
+                </div>
+                <p>由<a href="../../Math/FourierAnalysis/FourierTransform.html" class="goto">实值偶函数Fourier变换性质</a>，其相应的<a href="../../Math/FourierAnalysis/FourierTransform.html" class="goto">Fourier变换</a>是实函数：</p>
+                <div class="Formula">
+                    $$A_{\text{int}}(\omega) = \mathcal{F}\{A_{\text{int}}(\tau)\} = I(\omega)I^*(\omega)$$
+                    <ul>
+                        <li>\(I(\omega) = \mathcal{F}\{I(t)\}\)</li>
+                    </ul>
+                    <div class="Derivation">
+                        $$\because A_{\text{int}}(t) = \int_{-\infty}^{+\infty}I(\tau)I(\tau-t)\mathrm{d}\tau$$
+                        <p>[令]\(I'(t) = I(-t)\)</p>
+                        $$\begin{align}\therefore
+                        A_{\text{int}}(t) &= \int_{-\infty}^{+\infty}I(\tau)I'(t-\tau)\mathrm{d}\tau\\
+                                          &= I(t)*I'(t)\\
+                                          &= I(t)*I(-t)
+                        \end{align}$$
+                        <p>由<a href="../../Math/FourierAnalysis/FourierTransform.html" class="goto">Fourier变换的卷积定理</a>：</p>
+                        $$A_{\text{int}}(\omega) = \mathcal{F}\{A_{\text{int}}(\tau)\} = \mathcal{F}\{I(t)\}\mathcal{F}\{I(-t)\} = I(\omega)I(-\omega)$$
+                        <p>由于\(I(t)\)为实函数，考虑到<a href="../../Math/FourierAnalysis/FourierTransform.html" class="goto">实函数的Fourier变换性质</a>，有：</p>
+                        $$I(-\omega) = I^*(\omega)$$
+                        $$\therefore A_{\text{int}}(\omega) = \mathcal{F}\{A_{\text{int}}(\tau)\} = I(\omega)I^*(\omega)$$
+                    </div>
+                </div>
+            </div>
+
+            <p>由\(A_{\text{int}}(t)\)式可知：自相关函数是对称的，因此，其Fourier变换为实函数，所以其不包含形状的信息，即无法从这种强度自相关测量中提取脉冲形状信息.</p>
+            
+            <div class="Card-Question">怎么看出来不包含形状信息的？</div>
+
+            <p>这种自相关测量技术不包含脉冲的相位或其相干信息，它主要用在超短脉冲序列的情况[连续（CW）锁模]，其测量结果只能反映光脉冲序列的系综平均值：</p>
+            $$\overline{A}_{\text{int}}(t) = \frac{1}{N}\sum_{i=1}^N A_{\text{int}, i}(t)$$
+            
+
+        </div>
+
+        <div id="PageEnd"></div>
+
+        <script src="../../../../JavaScript/MenuButton.js"></script>
+        <script src="../../../../JavaScript/Capacity.js"></script>
+    </body>
+
+</html>

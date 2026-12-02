@@ -289,12 +289,16 @@
             <p>\(\eta_F = \eta_1\eta_2\)为总量子效率，可以表示为：</p>
             $$\eta_F = \frac{发射荧光的光子数}{工作物质从光泵吸收的光子数}$$
             <p>因此，速率方程也可写为以下形式：</p>
-            $$\begin{cases}
-            \frac{\mathrm{d}n_3}{\mathrm{d}t} = n_1W_{13}-\frac{n_3S_{32}}{\eta_1}\\
-            \frac{\mathrm{d}n_2}{\mathrm{d}t} = -\left(n_2 - \frac{g_2}{g_1}n_1\right)\sigma_{21}(\nu,\nu_0)vN_l - \frac{n_2A_{21}}{\eta_2} + n_3S_{32}\\
-            n_1 + n_2 + n_3 = n\\
-            \frac{\mathrm{d}N_l}{\mathrm{d}t} = \left(n_2 - \frac{g_2}{g_1}n_1\right)\sigma_{21}(\nu,\nu_0)vN_l - \frac{N_l}{\tau_{Rl}}
-            \end{cases}$$
+
+            <div class="Card-Formula" id="RateEquation">
+                <b>速率方程</b>
+                $$\begin{cases}
+                \frac{\mathrm{d}n_3}{\mathrm{d}t} = n_1W_{13}-\frac{n_3S_{32}}{\eta_1}\\
+                \frac{\mathrm{d}n_2}{\mathrm{d}t} = -\left(n_2 - \frac{g_2}{g_1}n_1\right)\sigma_{21}(\nu,\nu_0)vN_l - \frac{n_2A_{21}}{\eta_2} + n_3S_{32}\\
+                n_1 + n_2 + n_3 = n\\
+                \frac{\mathrm{d}N_l}{\mathrm{d}t} = \left(n_2 - \frac{g_2}{g_1}n_1\right)\sigma_{21}(\nu,\nu_0)vN_l - \frac{N_l}{\tau_{Rl}}
+                \end{cases}$$
+            </div>
         </div>
 
         <div class="Card-Analysis">
@@ -351,7 +355,7 @@
             \end{cases}$$
 
             <p>由于\(n_3\)很小，\(n_3W_{30}\ll n_0W_{03}\)，上式忽略了\(n_3W_{30}\)项.</p>
-            <p>\(\\frac{\mathrm{d}n_1}{\mathrm{d}t}\)的速率方程未列出，因为其不是独立的.</p>
+            <p>\(\frac{\mathrm{d}n_1}{\mathrm{d}t}\)的速率方程未列出，因为其不是独立的.</p>
 
             <div class="Card-Formula">
                 <p>四能级系统中E<sub>3</sub>能级向E<sub>2</sub>能级跃迁的量子效率</p>

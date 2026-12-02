@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小说人物关系</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+<main>
+  <div class="bar">
+    <h1>小说人物关系</h1>
+    <div class="actions">
+      <button type="button" id="add-person" class="btn primary" aria-label="新增人物">＋ 人物</button>
+      <button type="button" id="tags-button" class="btn">标签库</button>
+      <button type="button" id="import-button" class="btn">导入 JSON</button>
+      <button type="button" id="export-button" class="btn" title="按日期和时间命名并下载 JSON">导出 JSON</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p id="status" class="status" role="status"></p>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="graph-title">
+      <div class="head">
+        <h2 id="graph-title">关系图</h2>
+        <span id="graph-count" class="tag"></span>
+      </div>
+      <div id="graph" class="graph"></div>
+      <p class="note body">点击人物查看详情。长按人物，看到连线后拖到另一人物，松开后确认关系。</p>
+    </section>
+
+    <aside class="panel" id="profile" aria-labelledby="profile-title" hidden>
+      <div class="head">
+        <h2 id="profile-title">人物详情</h2>
+        <button type="button" class="btn" id="close-profile">关闭</button>
+      </div>
+      <div class="body">
+        <dl class="profile-fields" id="profile-fields"></dl>
+        <p class="note">双击姓名、标签或详细介绍可直接编辑。</p>
+        <div class="actions profile-actions">
+          <button type="button" class="btn" id="add-relation">新增关系</button>
+          <button type="button" class="btn danger" id="delete-person">删除人物</button>
+        </div>
+      </div>
+      <section class="body profile-relations" aria-labelledby="profile-relations-title">
+        <h2 id="profile-relations-title">关系</h2>
+        <ul id="profile-relations"></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div id="person-menu" class="person-menu" role="group" aria-label="人物操作" hidden>
+  <button type="button" class="btn danger" id="menu-delete-person">删除人物</button>
+</div>
+<div id="tag-menu" class="person-menu" role="group" aria-label="标签操作" hidden>
+  <button type="button" class="btn danger" id="menu-delete-tag">删除标签</button>
+</div>
+
+<dialog id="person-dialog" aria-labelledby="person-title">
+  <form id="person-form">
+    <div class="head"><h2 id="person-title">新增人物</h2></div>
+    <div class="body form-fields">
+      <label class="input-label">
+        姓名<input id="person-name" name="name" required maxlength="80">
+      </label>
+      <label class="input-label">
+        英文名<input name="englishName" maxlength="120">
+      </label>
+      <fieldset>
+        <legend>标签</legend>
+        <div class="checks" id="person-tags"></div>
+        <div class="new-tag">
+          <input id="person-new-tag" aria-label="新增标签名称" placeholder="输入新标签" maxlength="60">
+          <button type="button" class="btn icon-btn" id="person-add-tag" aria-label="新增标签" title="新增标签">
+             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+           </button>
+        </div>
+      </fieldset>
+      <label class="input-label">
+        详细介绍<textarea name="bio" rows="5"></textarea>
+      </label>
+      <div class="actions foot">
+        <button type="button" class="btn" data-close>取消</button>
+        <button type="submit" class="btn primary">保存人物</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="tag-dialog" aria-labelledby="tag-title">
+  <form id="tag-form">
+    <div class="head"><h2 id="tag-title">标签库</h2></div>
+    <div class="body form-fields">
+      <label class="input-label">
+        新增标签<input id="tag-name" required maxlength="60">
+      </label>
+      <div class="actions"><button type="submit" class="btn primary icon-btn" aria-label="加入标签库" title="加入标签库">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button></div>
+      <ul id="tag-list"></ul>
+      <div class="actions foot"><button type="button" class="btn" data-close>完成</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="relation-dialog" aria-labelledby="relation-title">
+  <form id="relation-form">
+    <div class="head"><h2 id="relation-title">新增关系</h2></div>
+    <div class="body form-fields">
+      <label class="input-label">起点<select name="from" required></select></label>
+      <label class="input-label">终点<select name="to" required></select></label>
+      <label class="input-label">
+        关系方向
+        <select name="direction">
+          <option value="one">单向（起点指向终点）</option>
+          <option value="both">双向（互相指向）</option>
+        </select>
+      </label>
+      <label class="input-label">
+        关系称谓<input name="label" maxlength="80" placeholder="例如：妹妹" required>
+      </label>
+      <p id="relation-preview" class="note"></p>
+      <p id="relation-error" class="error" role="alert" hidden></p>
+      <div class="actions foot">
+        <button type="button" class="btn danger" id="delete-relation" hidden>删除</button>
+        <button type="button" class="btn" data-close>取消</button>
+        <button type="submit" class="btn primary">确认关系</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <div class="head"><h2 id="confirm-title">确认操作</h2></div>
+    <div class="body">
+      <p id="confirm-message"></p>
+      <div class="actions foot">
+        <button type="submit" class="btn" value="cancel" autofocus>取消</button>
+        <button type="submit" class="btn primary" id="confirm-button" value="confirm">确认</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+
+const get = id => document.getElementById(id);
+const storageKey = "people-atlas-v1";
+const fields = [
+  ["name", "姓名", 80], ["tags", "标签"], ["bio", "详细介绍"]
+];
+
+let data = { version: 2, people: [], tags: [], relations: [] };
+let activeId = null;
+let editor = null;
+let relationId = null;
+let directory = null;
+let newPersonTags = [];
+
+const graph = get("graph");
+const personMenu = get("person-menu");
+let menuTrigger = null;
+
+const status = message => { get("status").textContent = message; };
+const person = id => data.people.find(item => item.id === id);
+const id = () => globalThis.crypto?.randomUUID?.() ??
+  Date.now().toString(36) + Math.random().toString(36).slice(2);
+const text = value => typeof value === "string" ? value.trim() : "";
+
+function normalize(input) {
+  if (!Array.isArray(input?.people) || !Array.isArray(input?.relations) ||
+      (input.tags !== undefined && !Array.isArray(input.tags)) || Number(input.version) > 2) {
+    throw new Error("文件不是受支持的人物关系 JSON。");
+  }
+
+  const tags = new Set((input.tags ?? []).map(text).filter(Boolean));
+  const ids = new Set();
+  const people = input.people.map(raw => {
+    const name = text(raw?.name);
+    if (!name || !text(raw?.id) || ids.has(raw.id)) {
+      throw new Error("人物记录有缺失字段或重复编号。");
+    }
+    ids.add(raw.id);
+    const assigned = [...new Set(
+      (Array.isArray(raw.tags) ? raw.tags : [raw.role]).map(text).filter(Boolean)
+    )];
+    assigned.forEach(tag => tags.add(tag));
+
+    return {
+      id: raw.id,
+      name,
+      englishName: text(raw.englishName ?? raw.foreignName),
+      tags: assigned,
+      bio: text(raw.bio),
+      ...(typeof raw.realName === "string" ? { realName: raw.realName } : {})
+    };
+  });
+
+  const relationIds = new Set();
+  const relations = input.relations.map(raw => {
+    const label = text(raw?.label);
+    if (!label || !text(raw?.id) || relationIds.has(raw.id) ||
+        !ids.has(raw.from) || !ids.has(raw.to) || raw.from === raw.to) {
+      throw new Error("关系记录有重复编号、缺失称谓或无效的人物引用。");
+    }
+    relationIds.add(raw.id);
+    return { id: raw.id, from: raw.from, to: raw.to, label, bidirectional: raw.bidirectional === true };
+  });
+
+  return { version: 2, people, tags: [...tags], relations };
+}
+
+status("记录保存在当前浏览器。");
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) data = normalize(JSON.parse(saved));
+} catch {
+  status("无法读取浏览器中的旧记录。可以导入 JSON 恢复。");
+}
+
+function save(next) {
+  data = next;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    status("已保存到当前浏览器。");
+    render();
+    return true;
+  } catch {
+    status("浏览器未能保存。当前改动可通过 JSON 导出。");
+    render();
+    return false;
+  }
+}
+
+function element(tag, className = "", content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function button(label, click, className = "btn") {
+  const node = element("button", className, label);
+  node.type = "button";
+  node.addEventListener("click", click);
+  return node;
+}
+
+function confirmAction(message, label = "确认", title = "确认操作") {
+  const dialog = get("confirm-dialog");
+  if (dialog.open) return Promise.resolve(false);
+  get("confirm-title").textContent = title;
+  get("confirm-message").textContent = message;
+  get("confirm-button").textContent = label;
+  dialog.returnValue = "cancel";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), { once: true });
+    dialog.showModal();
+  });
+}
+
+function renderTagChoices(target, selected = [], available = data.tags) {
+  target.replaceChildren();
+  for (const tag of available) {
+    const label = element("label");
+    const box = element("input");
+    box.type = "checkbox";
+    box.value = tag;
+    box.checked = selected.includes(tag);
+    label.append(box, document.createTextNode(tag));
+    target.append(label);
+  }
+  if (!available.length) target.append(element("p", "note", "暂无可选标签。"));
+}
+
+function chosenTags(container) {
+  return Array.from(container.querySelectorAll("input:checked"), box => box.value);
+}
+
+function relationText(from, to, label, bidirectional = false) {
+  const first = person(from)?.name ?? "人物一";
+  const second = person(to)?.name ?? "人物二";
+  return bidirectional
+    ? first + "与" + second + "互为" + label
+    : first + "是" + second + "的" + label;
+}
+
+function selectPerson(personId) {
+  if (activeId === personId) return;
+  activeId = personId;
+  editor = null;
+  for (const node of graph.querySelectorAll(".node")) {
+    if (node.dataset.person === personId) node.setAttribute("aria-current", "true");
+    else node.removeAttribute("aria-current");
+  }
+  renderProfile();
+  if (personId) get("profile").scrollIntoView({ block: "nearest" });
+}
+
+function renderProfile() {
+  const record = person(activeId);
+  get("profile").hidden = !record;
+  if (!record) return;
+
+  const container = get("profile-fields");
+  container.replaceChildren();
+
+  for (const [key, label] of fields) {
+    const term = element("dt", "", label);
+    const isName = key === "name";
+    const value = element("dd", isName ? "name-row" : "");
+    const editable = isName ? element("div", "name-editor") : value;
+    const field = element("div");
+
+    if (key === "tags") {
+      const chips = element("div", "tag-chips");
+      for (const tag of record.tags) {
+        const chip = element("span", "tag-chip", tag);
+        chip.title = "右键删除标签";
+        chip.addEventListener("contextmenu", event => openTagMenu(event, tag));
+        chips.append(chip);
+      }
+      if (!record.tags.length) chips.append(element("span", "note", "未填写"));
+      chips.addEventListener("dblclick", () => editField("tags", value));
+      value.append(chips);
+    } else {
+      const displayed = record[key] || "未填写";
+      const display = button(displayed, event => {
+        if (event.detail === 0 || event.pointerType === "touch") editField(key, editable);
+      }, "value");
+      display.setAttribute("aria-label", label + "：" + displayed);
+      display.addEventListener("dblclick", () => editField(key, editable));
+      term.addEventListener("dblclick", () => editField(key, editable));
+      editable.append(display);
+
+      if (isName) {
+        value.append(editable);
+        if (record.englishName) {
+          const english = element("span", "english-name", record.englishName);
+          english.addEventListener("dblclick", () => editField("name", editable));
+          value.append(english);
+        }
+      }
+    }
+
+    field.append(term, value);
+    container.append(field);
+  }
+
+  const list = get("profile-relations");
+  list.replaceChildren();
+  const related = data.relations.filter(item => item.from === activeId || item.to === activeId);
+  const groups = new Map();
+
+  for (const relation of related) {
+    const label = relation.label;
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(relation);
+  }
+
+  for (const [label, relations] of groups) {
+    const row = element("li", "relation-row");
+    const content = element("span");
+    content.append(document.createTextNode(label + "："));
+    relations.forEach((relation, index) => {
+      const otherId = relation.from === activeId ? relation.to : relation.from;
+      const other = person(otherId);
+      if (!other) return;
+      if (index) content.append(document.createTextNode("、"));
+      const link = element("button", "value", other.name);
+      link.style.width = "auto";
+      link.style.display = "inline";
+      link.style.padding = "2px 5px";
+      link.addEventListener("click", () => selectPerson(otherId));
+      content.append(link);
+    });
+    const edit = button("编辑", () => openRelation(relations[0].from, relations[0].to, relations[0]));
+    row.append(content, edit);
+    list.append(row);
+  }
+
+  if (!list.children.length) list.append(element("li", "note", "暂无关系。"));
+  get("add-relation").disabled = data.people.length < 2;
+}
+
+function editField(key, container) {
+  const record = person(activeId);
+  if (!record || editor) return;
+
+  const [, label, maxLength] = fields.find(field => field[0] === key);
+  const form = element("form", "field-editor");
+  let focusTarget;
+  let readValue;
+
+  if (key === "tags") {
+    const choices = element("div", "checks");
+    renderTagChoices(choices, record.tags);
+    form.append(choices);
+    readValue = () => chosenTags(choices);
+    focusTarget = choices.querySelector("input");
+  } else {
+    const input = element(key === "bio" ? "textarea" : "input");
+    input.setAttribute("aria-label", label);
+    input.value = record[key];
+    if (key === "bio") input.rows = 5;
+    if (maxLength) input.maxLength = maxLength;
+    if (key === "name") input.required = true;
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    form.append(input);
+
+    let englishInput = null;
+    if (key === "name") {
+      const englishLabel = element("label", "input-label", "英文名");
+      englishInput = element("input");
+      englishInput.maxLength = 120;
+      englishInput.value = record.englishName || "";
+      englishInput.setAttribute("aria-label", "英文名");
+      englishLabel.append(englishInput);
+      form.append(englishLabel);
+    }
+
+    readValue = () => key === "name"
+      ? { name: input.value.trim(), englishName: englishInput.value.trim() }
+      : input.value.trim();
+    focusTarget = input;
+  }
+
+  function closeEditor() {
+    editor = null;
+    renderProfile();
+  }
+
+  async function finish() {
+    if (editor !== form) return;
+    const value = readValue();
+    if (key === "name" && !value.name) {
+      focusTarget.setCustomValidity("姓名不能为空。");
+      focusTarget.reportValidity();
+      return;
+    }
+
+    const unchanged = key === "tags"
+      ? value.length === record.tags.length && value.every(tag => record.tags.includes(tag))
+      : key === "name"
+        ? value.name === record.name && value.englishName === (record.englishName || "")
+        : value === record[key];
+
+    if (unchanged) {
+      closeEditor();
+      return;
+    }
+
+    editor = null;
+    if (await confirmAction("保存对「" + label + "」的修改？", "保存", "确认保存")) {
+      save({
+        ...data,
+        people: data.people.map(item => {
+          if (item.id !== record.id) return item;
+          return key === "name"
+            ? { ...item, name: value.name, englishName: value.englishName }
+            : { ...item, [key]: value };
+        })
+      });
+    } else {
+      renderProfile();
+    }
+  }
+
+  const actions = element("div", "actions");
+  const done = element("button", "btn primary", "完成");
+  done.type = "submit";
+  actions.append(done, button("取消编辑", closeEditor));
+  form.append(actions);
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    void finish();
+  });
+  form.addEventListener("focusout", event => {
+    if (event.relatedTarget && !form.contains(event.relatedTarget) && form.reportValidity()) {
+      void finish();
+    }
+  });
+  form.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") {
+      closeEditor();
+    } else if (key === "bio" && event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      void finish();
+    }
+  });
+
+  editor = form;
+  container.replaceChildren(form);
+  (focusTarget ?? done).focus();
+}
+
+let context;
+let positions = new Map();
+let drag = null;
+let suppressClickUntil = 0;
+let graphEdges = [];
+const nodeSize = { x: 63, y: 29 };
+
+function nodeBox(point, margin = 0) {
+  return {
+    left: point.x - nodeSize.x - margin,
+    right: point.x + nodeSize.x + margin,
+    top: point.y - nodeSize.y - margin,
+    bottom: point.y + nodeSize.y + margin
+  };
+}
+
+function overlaps(a, b) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
+function crossesBox(from, to, box) {
+  let enter = 0;
+  let exit = 1;
+  for (const [axis, min, max] of [["x", box.left, box.right], ["y", box.top, box.bottom]]) {
+    const delta = to[axis] - from[axis];
+    if (!delta) {
+      if (from[axis] < min || from[axis] > max) return false;
+      continue;
+    }
+    const first = (min - from[axis]) / delta;
+    const last = (max - from[axis]) / delta;
+    enter = Math.max(enter, Math.min(first, last));
+    exit = Math.min(exit, Math.max(first, last));
+    if (enter > exit) return false;
+  }
+  return true;
+}
+
+function projectToEdge(center, direction, toward, extra = 0) {
+  const dx = toward.x - direction.x;
+  const dy = toward.y - direction.y;
+  const distances = [
+    dx > 0 ? (center.x + nodeSize.x - direction.x) / dx
+      : dx < 0 ? (center.x - nodeSize.x - direction.x) / dx : Infinity,
+    dy > 0 ? (center.y + nodeSize.y - direction.y) / dy
+      : dy < 0 ? (center.y - nodeSize.y - direction.y) / dy : Infinity
+  ];
+
+  const length = Math.hypot(dx, dy);
+  if (!length) return direction;
+  const step = Math.min(Math.min(...distances) + extra / length, 1);
+  return { x: direction.x + dx * step, y: direction.y + dy * step };
+}
+
+function routeEdge(source, target, obstacles, offset, width) {
+  const length = Math.hypot(target.x - source.x, target.y - source.y);
+  const shiftX = -(target.y - source.y) * offset / length;
+  const shiftY = (target.x - source.x) * offset / length;
+  const start = { x: source.x + shiftX, y: source.y + shiftY };
+  const end = { x: target.x + shiftX, y: target.y + shiftY };
+  const candidates = [[start, end]];
+
+  const laneXs = [start.x - 72, start.x + 72, end.x - 72, end.x + 72]
+    .map(x => Math.max(8, Math.min(width - 8, x)));
+  const laneYs = [start.y - 49, start.y + 49, end.y - 49, end.y + 49];
+
+  for (const x of laneXs) candidates.push([start, { x, y: start.y }, { x, y: end.y }, end]);
+  for (const y of laneYs) candidates.push([start, { x: start.x, y }, { x: end.x, y }, end]);
+
+  for (const x of laneXs) {
+    for (const sign of [-1, 1]) {
+      const fromY = start.y + 49 * sign;
+      const toY = end.y + 49 * sign;
+      candidates.push([
+        start, { x: start.x, y: fromY }, { x, y: fromY },
+        { x, y: toY }, { x: end.x, y: toY }, end
+      ]);
+    }
+  }
+
+  let best;
+  let bestScore = Infinity;
+  for (const route of candidates) {
+    let score = 0;
+    for (let index = 1; index < route.length; index++) {
+      const a = route[index - 1];
+      const b = route[index];
+      score += Math.hypot(b.x - a.x, b.y - a.y) + 10;
+      score += obstacles.filter(box => crossesBox(a, b, box)).length * 5000;
+    }
+    if (score < bestScore) {
+      bestScore = score;
+      best = route;
+    }
+  }
+
+  const path = best.filter((point, index) =>
+    index === 0 || point.x !== best[index - 1].x || point.y !== best[index - 1].y
+  );
+  return [
+    projectToEdge(source, path[0], path[1], 3),
+    ...path.slice(1, -1),
+    projectToEdge(target, path.at(-1), path.at(-2), 3)
+  ];
+}
+
+function drawHead(from, to) {
+  const angle = Math.atan2(to.y - from.y, to.x - from.x);
+  context.beginPath();
+  context.moveTo(to.x, to.y);
+  context.lineTo(to.x - 9 * Math.cos(angle - .45), to.y - 9 * Math.sin(angle - .45));
+  context.lineTo(to.x - 9 * Math.cos(angle + .45), to.y - 9 * Math.sin(angle + .45));
+  context.closePath();
+  context.fill();
+}
+
+function drawPath(path, bidirectional, preview = false) {
+  context.strokeStyle = context.fillStyle = preview ? "#3a642e" : "#637855";
+  context.lineWidth = preview ? 2 : 1.5;
+  context.beginPath();
+  context.moveTo(path[0].x, path[0].y);
+  for (const point of path.slice(1)) context.lineTo(point.x, point.y);
+  context.stroke();
+  drawHead(path.at(-2), path.at(-1));
+  if (bidirectional) drawHead(path[1], path[0]);
+}
+
+function placeLabel(path, text, occupied, width, height) {
+  const halfWidth = context.measureText(text).width / 2 + 5;
+  const halfHeight = 9;
+  const segments = path.slice(1).map((to, index) => {
+    const from = path[index];
+    return { from, to, length: Math.hypot(to.x - from.x, to.y - from.y) };
+  }).sort((a, b) => b.length - a.length);
+
+  for (const offset of [0, -18, 18, -34, 34, -53, 53, -72, 72]) {
+    for (const { from, to, length } of segments) {
+      if (!length) continue;
+      for (const fraction of [.5, .3, .7]) {
+        const x = from.x + fraction * (to.x - from.x) - offset * (to.y - from.y) / length;
+        const y = from.y + fraction * (to.y - from.y) + offset * (to.x - from.x) / length;
+        const box = {
+          left: x - halfWidth, right: x + halfWidth,
+          top: y - halfHeight, bottom: y + halfHeight
+        };
+        if (box.left < 0 || box.top < 0 || box.right > width || box.bottom > height) continue;
+        if (occupied.some(item => overlaps(item, box))) continue;
+        occupied.push(box);
+        return { text, x, y, box };
+      }
+    }
+  }
+
+  const segment = segments[0];
+  if (segment) {
+    const x = Math.max(halfWidth, Math.min(width - halfWidth, (segment.from.x + segment.to.x) / 2));
+    const y = Math.max(halfHeight, Math.min(height - halfHeight, (segment.from.y + segment.to.y) / 2));
+    const box = {
+      left: x - halfWidth, right: x + halfWidth,
+      top: y - halfHeight, bottom: y + halfHeight
+    };
+    occupied.push(box);
+    return { text, x, y, box };
+  }
+}
+
+function layoutGraphEdges(width, height) {
+  const groups = new Map();
+  for (const { from, to, label, bidirectional } of data.relations) {
+    const pair = [from, to].sort();
+    const key = JSON.stringify(pair);
+    if (!groups.has(key)) groups.set(key, new Map());
+    const lanes = groups.get(key);
+    const direction = bidirectional ? "both" : from === pair[0] ? "forward" : "reverse";
+    if (!lanes.has(direction)) lanes.set(direction, { from, to, bidirectional, labels: [] });
+    lanes.get(direction).labels.push(label);
+  }
+
+  const nodes = [...positions.entries()].map(([id, point]) => ({ id, box: nodeBox(point, 4) }));
+  const occupied = nodes.map(node => node.box);
+  context.font = "12px system-ui, sans-serif";
+  const edges = [];
+
+  for (const [key, lanes] of groups) {
+    const [first] = JSON.parse(key);
+    for (const [index, { from, to, bidirectional, labels }] of [...lanes.values()].entries()) {
+      const offset = (index - (lanes.size - 1) / 2) * 15 * (from === first ? 1 : -1);
+      const obstacles = nodes.filter(node => node.id !== from && node.id !== to).map(node => node.box);
+      const path = routeEdge(positions.get(from), positions.get(to), obstacles, offset, width);
+      const characters = Array.from(labels.join("、"));
+      const caption = characters.length > 12 ? characters.slice(0, 11).join("") + "…" : characters.join("");
+      edges.push({ path, bidirectional, label: placeLabel(path, caption, occupied, width, height) });
+    }
+  }
+  return edges;
+}
+
+function drawGraph() {
+  if (!context) return;
+  const canvas = context.canvas;
+  context.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (const edge of graphEdges) drawPath(edge.path, edge.bidirectional);
+
+  context.font = "12px system-ui, sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  for (const { label } of graphEdges) {
+    if (!label) continue;
+    const { text, x, y, box } = label;
+    context.fillStyle = "#f4f6ed";
+    context.fillRect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+    context.fillStyle = "#3c5133";
+    context.fillText(text, x, y);
+  }
+
+  if (drag?.started) {
+    const start = positions.get(drag.from);
+    drawPath([projectToEdge(start, start, drag.point), drag.point], false, true);
+  }
+}
+
+function renderGraph() {
+  closeNodeMenu();
+  get("graph-count").textContent = data.people.length + " 人 · " + data.relations.length + " 条关系";
+  positions = new Map();
+  context = null;
+  if (!data.people.length) {
+    graph.replaceChildren(element("p", "note empty-graph", "点击「＋ 人物」开始记录。"));
+    return;
+  }
+
+  const width = Math.max(330, graph.clientWidth);
+  const columns = Math.max(2, Math.floor(width / 172));
+  const height = Math.max(360, Math.ceil(data.people.length / columns) * 125 + 70);
+  const stage = element("div", "stage");
+  stage.style.width = width + "px";
+  stage.style.height = height + "px";
+
+  const canvas = element("canvas");
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+  canvas.setAttribute("aria-hidden", "true");
+  stage.append(canvas);
+  context = canvas.getContext("2d");
+  if (context) context.scale(scale, scale);
+
+  for (const [index, record] of data.people.entries()) {
+    const row = Math.floor(index / columns);
+    const rowCount = Math.min(columns, data.people.length - row * columns);
+    const column = index % columns;
+    const x = (width - rowCount * (width / columns)) / 2 + (column + .5) * width / columns;
+    const y = 90 + row * 125;
+    positions.set(record.id, { x, y });
+
+    const open = () => {
+      if (performance.now() >= suppressClickUntil) selectPerson(record.id);
+    };
+    const node = button("", open, "node");
+    node.dataset.person = record.id;
+    node.style.left = x + "px";
+    node.style.top = y + "px";
+    if (record.id === activeId) node.setAttribute("aria-current", "true");
+    node.append(element("strong", "", record.name));
+    if (record.tags.length) node.append(element("small", "", record.tags.join(" · ")));
+    node.addEventListener("dblclick", open);
+    node.addEventListener("pointerdown", event => startDrag(event, node, stage, record.id));
+    node.addEventListener("contextmenu", event => openNodeMenu(event, node));
+    stage.append(node);
+  }
+
+  graph.replaceChildren(stage);
+  graphEdges = context ? layoutGraphEdges(width, height) : [];
+  drawGraph();
+}
+
+function eventPoint(event, stage) {
+  const rect = stage.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+function startDrag(event, node, stage, from) {
+  if (!event.isPrimary || event.button !== 0 || drag || data.people.length < 2) return;
+  drag = {
+    pointerId: event.pointerId, node, stage, from, started: false, target: null,
+    x: event.clientX, y: event.clientY, point: eventPoint(event, stage)
+  };
+  drag.timer = setTimeout(() => {
+    if (drag?.node !== node) return;
+    drag.started = true;
+    node.setPointerCapture(event.pointerId);
+    drawGraph();
+  }, 420);
+}
+
+function moveDrag(event) {
+  if (event.pointerId !== drag?.pointerId) return;
+  if (!drag.started) {
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 12) {
+      stopDrag(event, false);
+    }
+    return;
+  }
+
+  drag.point = eventPoint(event, drag.stage);
+  const hovered = document.elementFromPoint(event.clientX, event.clientY)?.closest(".node") ?? null;
+  const target = hovered === drag.node ? null : hovered;
+  if (drag.target !== target) {
+    drag.target?.classList.remove("target");
+    target?.classList.add("target");
+    drag.target = target;
+  }
+  drawGraph();
+}
+
+function stopDrag(event, commit) {
+  if (event.pointerId !== drag?.pointerId) return;
+  const current = drag;
+  drag = null;
+  clearTimeout(current.timer);
+  current.target?.classList.remove("target");
+  if (!current.started) return;
+
+  suppressClickUntil = performance.now() + 550;
+  if (current.node.hasPointerCapture(event.pointerId)) {
+    current.node.releasePointerCapture(event.pointerId);
+  }
+  drawGraph();
+
+  const node = document.elementFromPoint(event.clientX, event.clientY)?.closest(".node");
+  const to = node?.dataset.person;
+  if (commit && to && to !== current.from) openRelation(current.from, to);
+}
+
+window.addEventListener("pointermove", moveDrag);
+window.addEventListener("pointerup", event => stopDrag(event, true));
+window.addEventListener("pointercancel", event => stopDrag(event, false));
+
+function render() {
+  if (!editor) renderProfile();
+  if (!drag) renderGraph();
+}
+
+const relationForm = get("relation-form");
+const relationField = name => relationForm.elements.namedItem(name);
+
+function updateRelationPreview() {
+  const from = relationField("from").value;
+  const to = relationField("to").value;
+  const bidirectional = relationField("direction").value === "both";
+  const label = text(relationField("label").value) || "〔关系〕";
+  get("relation-preview").textContent = relationText(from, to, label, bidirectional);
+  get("relation-error").hidden = true;
+}
+
+function openRelation(from, to, relation = null) {
+  if (data.people.length < 2 || get("relation-dialog").open) return;
+  relationId = relation?.id ?? null;
+
+  for (const key of ["from", "to"]) {
+    relationField(key).replaceChildren(...data.people.map(record => new Option(record.name, record.id)));
+  }
+  relationField("from").value = from;
+  relationField("to").value = to ?? data.people.find(record => record.id !== from).id;
+  relationField("direction").value = relation?.bidirectional ? "both" : "one";
+  relationField("label").value = relation?.label ?? "";
+  get("relation-title").textContent = relation ? "编辑关系" : "确认新关系";
+  get("delete-relation").hidden = !relation;
+  updateRelationPreview();
+  get("relation-dialog").showModal();
+  relationField("label").focus();
+}
+
+relationForm.addEventListener("input", updateRelationPreview);
+relationForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const from = relationField("from").value;
+  const to = relationField("to").value;
+  const label = text(relationField("label").value);
+  const bidirectional = relationField("direction").value === "both";
+  const error = get("relation-error");
+
+  if (from === to || !label) {
+    error.textContent = from === to ? "请选择两个不同的人物。" : "请输入关系称谓。";
+    error.hidden = false;
+    return;
+  }
+
+  const exists = data.relations.some(item => {
+    if (item.id === relationId || item.label !== label || item.bidirectional !== bidirectional) return false;
+    return (item.from === from && item.to === to) ||
+      (bidirectional && item.from === to && item.to === from);
+  });
+  if (exists) {
+    error.textContent = "相同方向和称谓的关系已存在。";
+    error.hidden = false;
+    return;
+  }
+
+  const relation = { id: relationId ?? id(), from, to, label, bidirectional };
+  const relations = relationId
+    ? data.relations.map(item => item.id === relationId ? relation : item)
+    : [...data.relations, relation];
+
+  get("relation-dialog").close();
+  save({ ...data, relations });
+});
+
+get("delete-relation").addEventListener("click", async () => {
+  if (!await confirmAction("删除这条关系？", "删除")) return;
+  get("relation-dialog").close();
+  save({ ...data, relations: data.relations.filter(item => item.id !== relationId) });
+});
+
+get("add-relation").addEventListener("click", () => openRelation(activeId));
+get("close-profile").addEventListener("click", () => selectPerson(null));
+
+function openNodeMenu(event, node) {
+  event.preventDefault();
+  if (event.pointerType === "touch" || drag?.started) return;
+
+  const bounds = node.getBoundingClientRect();
+  const x = event.clientX || bounds.left;
+  const y = event.clientY || bounds.bottom;
+  menuTrigger = node;
+  personMenu.hidden = false;
+  personMenu.style.left =
+    Math.max(0, Math.min(x, window.innerWidth - personMenu.offsetWidth - 4)) + "px";
+  personMenu.style.top =
+    Math.max(0, Math.min(y, window.innerHeight - personMenu.offsetHeight - 4)) + "px";
+  get("menu-delete-person").focus({ preventScroll: true });
+}
+
+function closeNodeMenu(restoreFocus = false) {
+  const trigger = menuTrigger;
+  menuTrigger = null;
+  personMenu.hidden = true;
+  if (restoreFocus) trigger?.focus({ preventScroll: true });
+}
+
+document.addEventListener("pointerdown", event => {
+  if (menuTrigger && !personMenu.contains(event.target)) closeNodeMenu();
+  if (tagMenuValue && !get("tag-menu").contains(event.target)) closeTagMenu();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (tagMenuValue) {
+    event.preventDefault();
+    closeTagMenu();
+    return;
+  }
+  if (!menuTrigger) return;
+  event.preventDefault();
+  closeNodeMenu(true);
+});
+
+window.addEventListener("scroll", () => closeNodeMenu(), true);
+
+async function deletePerson(personId) {
+  const record = person(personId);
+  if (!record || !await confirmAction("删除「" + record.name + "」及其全部相关关系？", "删除")) return;
+
+  if (activeId === record.id) {
+    activeId = null;
+    editor = null;
+  }
+
+  save({
+    ...data,
+    people: data.people.filter(item => item.id !== record.id),
+    relations: data.relations.filter(item => item.from !== record.id && item.to !== record.id)
+  });
+}
+
+get("delete-person").addEventListener("click", () => deletePerson(activeId));
+get("menu-delete-person").addEventListener("click", () => {
+  const personId = menuTrigger?.dataset.person;
+  closeNodeMenu(true);
+  if (personId) void deletePerson(personId);
+});
+
+get("add-person").addEventListener("click", () => {
+  get("person-form").reset();
+  get("person-name").setCustomValidity("");
+  newPersonTags = [];
+  renderTagChoices(get("person-tags"));
+  get("person-dialog").showModal();
+  get("person-name").focus();
+});
+
+function addPersonTag() {
+  const input = get("person-new-tag");
+  const tag = text(input.value);
+  if (!tag) {
+    input.focus();
+    return;
+  }
+
+  const selected = new Set(chosenTags(get("person-tags")));
+  selected.add(tag);
+  if (!data.tags.includes(tag) && !newPersonTags.includes(tag)) newPersonTags.push(tag);
+  renderTagChoices(get("person-tags"), [...selected], [...data.tags, ...newPersonTags]);
+  input.value = "";
+  input.focus();
+}
+
+get("person-add-tag").addEventListener("click", addPersonTag);
+get("person-new-tag").addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  addPersonTag();
+});
+get("person-name").addEventListener("input", event => event.target.setCustomValidity(""));
+get("person-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const values = new FormData(event.currentTarget);
+  const name = text(values.get("name"));
+  if (!name) {
+    get("person-name").setCustomValidity("请输入姓名。");
+    get("person-name").reportValidity();
+    return;
+  }
+
+  if (text(get("person-new-tag").value)) addPersonTag();
+  const record = {
+    id: id(),
+    name,
+    englishName: text(values.get("englishName")),
+    tags: chosenTags(get("person-tags")),
+    bio: text(values.get("bio"))
+  };
+  get("person-dialog").close();
+  save({ ...data, people: [...data.people, record], tags: [...data.tags, ...newPersonTags] });
+});
+
+let tagMenuValue = null;
+
+function openTagMenu(event, tag) {
+  event.preventDefault();
+  closeNodeMenu();
+  const menu = get("tag-menu");
+  tagMenuValue = tag;
+  menu.hidden = false;
+  menu.style.left = Math.max(0, Math.min(event.clientX, window.innerWidth - menu.offsetWidth - 4)) + "px";
+  menu.style.top = Math.max(0, Math.min(event.clientY, window.innerHeight - menu.offsetHeight - 4)) + "px";
+}
+
+function closeTagMenu() {
+  tagMenuValue = null;
+  get("tag-menu").hidden = true;
+}
+
+get("menu-delete-tag").addEventListener("click", async () => {
+  const tag = tagMenuValue;
+  closeTagMenu();
+  if (!tag || !data.tags.includes(tag)) return;
+  if (!await confirmAction("删除标签「" + tag + "」？该标签也会从所有人物资料中移除。", "删除")) return;
+  save({
+    ...data,
+    tags: data.tags.filter(item => item !== tag),
+    people: data.people.map(item => ({ ...item, tags: item.tags.filter(value => value !== tag) }))
+  });
+  renderTagList();
+});
+
+function renderTagList() {
+  get("tag-list").replaceChildren(...data.tags.map(tag => {
+    const item = element("li", "", tag);
+    item.title = "右键删除标签";
+    item.addEventListener("contextmenu", event => openTagMenu(event, tag));
+    return item;
+  }));
+  if (!data.tags.length) get("tag-list").append(element("li", "note", "还没有标签。"));
+}
+
+get("tags-button").addEventListener("click", () => {
+  get("tag-form").reset();
+  get("tag-name").setCustomValidity("");
+  renderTagList();
+  get("tag-dialog").showModal();
+});
+get("tag-name").addEventListener("input", event => event.target.setCustomValidity(""));
+get("tag-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = get("tag-name");
+  const tag = text(input.value);
+  if (!tag || data.tags.includes(tag)) {
+    input.setCustomValidity(tag ? "标签已存在。" : "请输入标签。");
+    input.reportValidity();
+    return;
+  }
+  save({ ...data, tags: [...data.tags, tag] });
+  renderTagList();
+  input.value = "";
+  input.focus();
+});
+
+function exportFilename(date) {
+  const pad = value => String(value).padStart(2, "0");
+  const day = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join("-");
+  const time = [date.getHours(), date.getMinutes(), date.getSeconds()].map(pad).join("-");
+  return "人物关系_" + day + "_" + time + "-" + String(date.getMilliseconds()).padStart(3, "0") + ".json";
+}
+
+function download(name, contents) {
+  const url = URL.createObjectURL(new Blob([contents], { type: "application/json;charset=utf-8" }));
+  const link = element("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+get("export-button").addEventListener("click", () => {
+  const name = exportFilename(new Date());
+  const contents = JSON.stringify(data, null, 2) + "\n";
+  download(name, contents);
+  status("已发起 JSON 下载。保存位置由浏览器下载设置决定；网页无法自动写入 HTML 同级目录。");
+});
+
+const fileInput = get("import-file");
+get("import-button").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  fileInput.value = "";
+  if (!file) return;
+
+  let incoming;
+  try {
+    let parsed;
+    try {
+      parsed = JSON.parse(await file.text());
+    } catch {
+      throw new Error("文件无法解析为 JSON。");
+    }
+    incoming = normalize(parsed);
+  } catch (error) {
+    status("导入失败。" + error.message);
+    return;
+  }
+
+  const message = "将导入 " + incoming.people.length + " 个人物、" +
+    incoming.tags.length + " 个标签、" + incoming.relations.length + " 条关系，替换当前记录。";
+  if ((data.people.length || data.tags.length || data.relations.length) &&
+      !await confirmAction(message, "替换并导入", "确认导入")) return;
+
+  activeId = null;
+  editor = null;
+  if (save(incoming)) status("已导入 " + file.name + "。");
+});
+
+document.querySelectorAll("[data-close]").forEach(node =>
+  node.addEventListener("click", () => node.closest("dialog").close())
+);
+
+let resizeFrame;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    if (!drag) renderGraph();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

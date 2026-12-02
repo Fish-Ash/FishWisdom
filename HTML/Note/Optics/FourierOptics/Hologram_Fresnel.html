@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang = "zh-cn">
+
+    <head>
+        <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes, width=device-width" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>Fourier光学</title>
+
+        <!-- 基本CSS库（基础、菜单） -->
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/style.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/MenuButton.css">
+        <link rel="stylesheet" type="text/css" href="../../../../CSS/Code.css">
+
+        <!-- Latex -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML" async></script>
+
+        <!-- 代码高亮 -->
+        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/styles/base16/atelier-lakeside-light.css">
+        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    </head>
+
+
+    <body>
+        <div class="header" id="PageHead">不惑</div>
+        <ul class="navibar">
+            <li><a href="../../../Home.html">主页</a></li>
+            <li><a href="../../../Navigation.html">导航</a></li>
+        </ul>
+
+        <div>
+            <button class="menu-button"><img src="../../../../SVG/menu.svg" width="50" height="50"></button>
+            <a href="#PageHead"><button class="sub-button up-button"><img src="../../../../SVG/up.svg" width="30"></button></a>
+            <a href="#PageEnd"><button class="sub-button down-button"><img src="../../../../SVG/down.svg" width="30"></button></a>
+        </div>
+
+        <h1>Fresnel全息图</h1>
+
+        <div class="Card-Analysis">
+            <h2>引言</h2>
+            <p>Fresnel全息的特点：记录平面位于物体衍射光场的Fresnel区，物光由物体直接照到底片上.</p>
+
+            <div class="Card-AI">
+                <p>“记录平面”是一个词，它位于Fresnel衍射区.</p>
+            </div>
+
+            <p>由于物体可以看成点源的线性组合，因此讨论点源全息图（即基元全息图）具有普遍意义.</p>
+        </div>
+        
+        <div class="Card-Analysis">
+            <h2>点源全息图的记录与再现</h2>
+            <p>两相干单色点光源所产生的干涉图，实质上就是一个点源全息图，即<a href="Hologram_Elementary.html" class="goto">波带片型基元全息图</a></p>
+            <p>[设]参考波与物波是由点源\(O(x_o,y_o,z_o)\)与\(R(x_r, y_r, z_r)\)发出的球面波，波长为\(\lambda_1\)，全息底片位于\(z = 0\)的平面上，与两个点源的距离满足<a href="../PhysicalOptics/Fresnel&Fraunhofer.html" class="goto">Fresnel近似条件</a>.</p>
+            <p>据此可用球面波的二次曲面近似描述这个球面波，记录光路如下图(a)所示：</p>
+
+            <figure>
+                <img src="Img/FresnelHologram.jpg" width="500">
+                <figcaption>点源全息图的记录与再现</figcaption>
+                <figcaption>(a)记录；(b)再现</figcaption>
+            </figure>
+
+            <p>[设]投射到记录平面上的物光波振幅为\(O\)，考虑到一常数相位因子，写成\(\boldsymbol{O}\).</p>
+            <p>到达记录平面的相位以坐标原点\(O'\)为参考点来计算，并作傍轴近似，即假设：</p>
+            $$x^2 + y^2,~x_o^2 + y_o^2\ll z_o^2$$
+            <p>于是物光波的相位可简化为：</p>
+            $$\begin{align}
+            \phi(x,y) &= \frac{2\pi}{\lambda_1}(OQ - OO')\\
+                      &= \frac{2\pi}{\lambda_1}\{[(x-x_o)^2 + (y-y_o)^2 + z_o^2]^{1/2} - (x_o^2 + y_o^2 + z_o^2)^{1/2}\}\\
+                      &= \frac{2\pi}{\lambda_1}\left\{z_o\left[1 + \frac{(x-x_o)^2 + (y-y_o)^2}{z_o^2}\right]^{1/2} - z_o\left[1 + \frac{x_o^2 + y_o^2}{z_o^2}\right]^{1/2}\right\}\\
+                      &\approx \frac{2\pi}{\lambda_1}\left\{z_o\left[1 + \frac{(x-x_o)^2 + (y-y_o)^2}{2z_o^2}\right] - z_o\left[1 + \frac{x_o^2 + y_o^2}{2z_o^2}\right]\right\}\\
+                      &= \frac{2\pi}{\lambda_1}\cdot\frac{(x-x_o)^2 + (y-y_o)^2 - x_o^2 - y_o^2}{2z_o}\\
+                      &= \frac{\pi}{\lambda_1z_0}(x^2 + y^2 - 2x_ox - 2y_oy)
+            \end{align}$$
+
+            <p>于是，记录平面上的物光波可写为：</p>
+            $$\boldsymbol{O}(x,y) = \boldsymbol{O}e^{i\frac{\pi}{\lambda_1z_0}(x^2 + y^2 - 2x_ox - 2y_oy)}$$
+            <p>同理，记录平面上的参考光可写为：</p>
+            $$\boldsymbol{R}(x,y) = \boldsymbol{R}e^{i\frac{\pi}{\lambda_1z_0}(x^2 + y^2 - 2x_rx - 2y_ry)}$$
+        
+            <p>以上两式中的\(\lambda_1\)为记录时所用的波长.</p>
+            <p>记录平面上的复振幅分布为：</p>
+            $$\boldsymbol{U}(x,y) = \boldsymbol{O}(x,y) + \boldsymbol{R}(x,y)$$
+        </div>
+        
+
+        <div id="PageEnd"></div>
+
+        <script src="../../../../JavaScript/MenuButton.js"></script>
+        <script src="../../../../JavaScript/Capacity.js"></script>
+    </body>
+
+</html>

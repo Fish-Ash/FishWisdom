@@ -72,6 +72,10 @@
                    &= \iint_{-\infty}^{+\infty}G(f_x,f_y)e^{i2\pi(f_xx + f_yy)}\mathrm{d}f_x\mathrm{d}f_y
             \end{align}$$
 
+            <div class="Card-AI">
+                <p>Fourier变换的意义</p>
+                <p>已知空间分布函数，对其作Fourier变换，可得空间频谱函数；反之，对空间频谱函数作Fourier逆变换，可得空间分布函数.</p>
+            </div>
         </div>
 
         <h2>Fourier变换的性质</h2>
@@ -355,8 +359,13 @@
 
             <h3>其他Fourier变换</h3>
             $$\begin{align}
-            \mathcal{F}^{-1}\{\delta(\xi - \xi_0, \eta - \eta_0)\} &= \iint_{-\infty}^{+\infty}\delta(\xi - \xi_0, \eta - \eta_0)e^{i2\pi(\xi x + \eta y)}dx dy\\
-                                                                   &= e^{i2\pi(\xi_0\xi + \eta_0\eta)}
+            \mathcal{F}\{\delta(x-x_0, y-y_0)\} &= \iint_{-\infty}^{+\infty}\delta(x-x_0,x-y_0)e^{-i2\pi(\xi x + \eta y)}\mathrm{d}x\mathrm{d}y\\
+                                                &= e^{-i2\pi(\xi x_0+ \eta y_0)}
+            \end{align}$$
+            
+            $$\begin{align}
+            \mathcal{F}^{-1}\{\delta(\xi - \xi_0, \eta - \eta_0)\} &= \iint_{-\infty}^{+\infty}\delta(\xi - \xi_0, \eta - \eta_0)e^{i2\pi(\xi x + \eta y)}d\xi d\eta\\
+                                                                   &= e^{i2\pi(\xi_0 x + \eta_0 y)}
             \end{align}$$
 
         </div>
